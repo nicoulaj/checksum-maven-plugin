@@ -30,8 +30,7 @@ import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.MavenProjectHelper;
-import org.apache.maven.shared.utils.StringUtils;
-import org.apache.maven.shared.utils.io.FileUtils;
+import org.codehaus.plexus.util.FileUtils;
 
 import java.io.File;
 import java.util.Arrays;
@@ -193,10 +192,11 @@ abstract class AbstractChecksumMojo
         if ( isIndividualFiles() )
         {
             File outputDirectory = null;
-            if ( StringUtils.isNotEmpty( getIndividualFilesOutputDirectory() ) )
+            String directory = getIndividualFilesOutputDirectory();
+            if ( directory != null && !directory.isEmpty() )
             {
                 outputDirectory = FileUtils.resolveFile( new File( project.getBuild().getDirectory() ),
-                                                         getIndividualFilesOutputDirectory() );
+                                                         directory );
             }
             execution.addTarget( new OneHashPerFileTarget( encoding, outputDirectory, createArtifactListeners(), isAppendFilename()) );
         }

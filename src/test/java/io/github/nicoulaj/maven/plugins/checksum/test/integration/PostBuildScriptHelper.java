@@ -16,7 +16,7 @@
  */
 package io.github.nicoulaj.maven.plugins.checksum.test.integration;
 
-import org.apache.maven.shared.utils.io.FileUtils;
+import org.codehaus.plexus.util.FileUtils;
 
 import java.io.File;
 import java.util.Map;
