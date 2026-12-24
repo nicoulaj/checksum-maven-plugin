@@ -25,6 +25,7 @@ try
   helper.assertFileContains( summary, 'maven-plugin-api-' )
   helper.assertFileDoesNotContain( summary, 'maven-model-' )
   helper.assertFileDoesNotContain( summary, 'plexus-utils-' )
+  helper.assertBuildLogContains( 'No reference file at' )
 }
 catch ( Exception e )
 {
