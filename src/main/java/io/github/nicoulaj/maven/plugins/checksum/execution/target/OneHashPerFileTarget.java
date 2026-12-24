@@ -25,7 +25,6 @@ import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.StandardOpenOption;
 import java.security.NoSuchAlgorithmException;
 
 /**
@@ -140,7 +139,7 @@ public class OneHashPerFileTarget
                 digestToPrint.append("  ");
                 digestToPrint.append(file.getFile().getName());
             }
-            Files.write(outputFile.toPath(), digestToPrint.toString().getBytes(encoding), StandardOpenOption.CREATE);
+            Files.write(outputFile.toPath(), digestToPrint.toString().getBytes(encoding));
 
             for (ArtifactListener artifactListener : artifactListeners) {
                 artifactListener.artifactCreated(outputFile, fileExtension, file.getExtension(), file.getClassifier());

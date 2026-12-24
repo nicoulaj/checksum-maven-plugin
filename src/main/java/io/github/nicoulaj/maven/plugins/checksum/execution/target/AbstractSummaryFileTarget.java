@@ -22,7 +22,6 @@ import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.StandardOpenOption;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -129,7 +128,7 @@ public abstract class AbstractSummaryFileTarget
 
         try
         {
-            Files.write( summaryFile.toPath(), content.getBytes( encoding ), StandardOpenOption.CREATE );
+            Files.write( summaryFile.toPath(), content.getBytes( encoding ) );
         }
         catch ( IOException e )
         {
