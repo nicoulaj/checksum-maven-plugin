@@ -227,7 +227,7 @@ abstract class AbstractChecksumMojo
                 outputDirectory = FileUtils.resolveFile( new File( project.getBuild().getDirectory() ),
                                                          directory );
             }
-            execution.addTarget( new OneHashPerFileTarget( encoding, outputDirectory, createArtifactListeners(), isAppendFilename()) );
+            execution.addTarget( new OneHashPerFileTarget( encoding, outputDirectory, createArtifactListeners(), getChecksumFileFormat()) );
         }
         if ( isCsvSummary() )
         {
@@ -275,12 +275,35 @@ abstract class AbstractChecksumMojo
     protected abstract boolean isIndividualFiles();
 
     /**
-     * <p>isAppendFilename.</p>
+     * Get the format of the individual checksum files.
      *
-     * @return a boolean
+     * @return the format of the individual checksum files.
+     * @throws ExecutionException if the configured format is not supported.
      */
-    protected boolean isAppendFilename(){
-        return false;
+    protected ChecksumFileFormat getChecksumFileFormat()
+        throws ExecutionException
+    {
+        return ChecksumFileFormat.PLAIN;
+    }
+
+    /**
+     * Parse the format of the individual checksum files.
+     *
+     * @param outputFormat the configured format.
+     * @return the format.
+     * @throws ExecutionException if the configured format is not supported.
+     */
+    static ChecksumFileFormat parseFormat( String outputFormat )
+        throws ExecutionException
+    {
+        try
+        {
+            return ChecksumFileFormat.of( outputFormat );
+        }
+        catch ( IllegalArgumentException e )
+        {
+            throw new ExecutionException( e.getMessage() );
+        }
     }
 
     /**

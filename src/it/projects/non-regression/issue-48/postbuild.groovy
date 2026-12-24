@@ -21,8 +21,9 @@ try
   // Instantiate a helper.
   PostBuildScriptHelper helper = new PostBuildScriptHelper( basedir, localRepositoryPath, context )
 
-  // Fail if there are warnings
-  helper.assertBuildLogDoesNotContain('[WARNING]')
+  // The deprecated appendFilename parameter still works.
+  helper.assertBuildLogContains( "Parameter 'appendFilename' is deprecated" )
+  helper.assertFileContains( "target/issue-48-1.0-SNAPSHOT.jar.sha256", "  issue-48-1.0-SNAPSHOT.jar" )
   helper.assertBuildLogDoesNotContain('[ERROR]')
 
   // Fail if no traces of checksum-maven-plugin invocation.

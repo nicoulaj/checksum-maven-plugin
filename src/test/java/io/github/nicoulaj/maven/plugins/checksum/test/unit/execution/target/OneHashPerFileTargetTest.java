@@ -16,6 +16,7 @@
  */
 package io.github.nicoulaj.maven.plugins.checksum.test.unit.execution.target;
 
+import io.github.nicoulaj.maven.plugins.checksum.execution.target.ChecksumFileFormat;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.OneHashPerFileTarget;
 import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
 import org.junit.jupiter.api.Test;
@@ -26,21 +27,32 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Tests for {@link OneHashPerFileTarget}.
+ * Tests for {@link OneHashPerFileTarget} and {@link ChecksumFileFormat}.
  */
 class OneHashPerFileTargetTest
 {
     @TempDir
     Path directory;
 
-    private String write( String algorithm, String extension )
+    private String write( ChecksumFileFormat format, String algorithm, String extension )
         throws Exception
     {
         ChecksumFile file = new ChecksumFile( "", directory.resolve( "a.jar" ).toFile(), "jar", null );
-        new OneHashPerFileTarget( "UTF-8", null, List.of() ).write( "abc", file, algorithm );
+        new OneHashPerFileTarget( "UTF-8", null, List.of(), format ).write( "abc", file, algorithm );
         return Files.readString( directory.resolve( "a.jar" + extension ) );
+    }
+
+    @Test
+    void formats()
+        throws Exception
+    {
+        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256" ) );
+        assertEquals( "abc  a.jar\n", write( ChecksumFileFormat.GNU, "SHA-256", ".sha256" ) );
+        assertEquals( "SHA256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA-256", ".sha256" ) );
+        assertEquals( "SHA3-256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA3-256", ".sha3256" ) );
     }
 
     @Test
@@ -48,6 +60,15 @@ class OneHashPerFileTargetTest
         throws Exception
     {
         Files.writeString( directory.resolve( "a.jar.sha256" ), "a much longer previous content" );
-        assertEquals( "abc", write( "SHA-256", ".sha256" ) );
+        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256" ) );
+    }
+
+    @Test
+    void parsesFormatName()
+    {
+        assertEquals( ChecksumFileFormat.GNU, ChecksumFileFormat.of( "gnu" ) );
+        IllegalArgumentException e =
+            assertThrows( IllegalArgumentException.class, () -> ChecksumFileFormat.of( "foo" ) );
+        assertEquals( "Unsupported output format 'foo', supported formats are plain, gnu, bsd.", e.getMessage() );
     }
 }

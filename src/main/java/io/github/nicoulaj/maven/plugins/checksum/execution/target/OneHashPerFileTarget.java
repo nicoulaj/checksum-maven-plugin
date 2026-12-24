@@ -14,9 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.nicoulaj.maven.plugins.checksum.execution.target;
-
 
 import io.github.nicoulaj.maven.plugins.checksum.artifacts.ArtifactListener;
 import io.github.nicoulaj.maven.plugins.checksum.digest.DigesterFactory;
@@ -28,7 +26,7 @@ import java.nio.file.Files;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * An {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTarget} that writes digests to separate files.
+ * An {@link ExecutionTarget} that writes digests to separate files.
  *
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @since 1.0
@@ -42,7 +40,7 @@ public class OneHashPerFileTarget
     protected final String encoding;
 
     /**
-     * The files output directory.
+     * The files output directory, null to write each file next to the original.
      */
     protected final File outputDirectory;
 
@@ -54,58 +52,31 @@ public class OneHashPerFileTarget
     protected final Iterable<? extends ArtifactListener> artifactListeners;
 
     /**
-     * Append the filename to the hash file
+     * The format of the checksum files.
      *
-     * @since 1.4
+     * @since 2.0.0
      */
-    protected boolean appendFilename = false;
+    protected final ChecksumFileFormat format;
 
     /**
-     * Build a new instance of {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.OneHashPerFileTarget}.
+     * Constructor.
      *
-     * @param encoding        the encoding to use for generated files.
-     * @param outputDirectory the files output directory.
-     * @param artifactListeners listeners which are notified every time a CSV file is created
+     * @param encoding          the encoding to use for generated files.
+     * @param outputDirectory   the files output directory, null to write each file next to the original.
+     * @param artifactListeners listeners which are notified every time a checksum file is created.
+     * @param format            the format of the checksum files.
      */
-    public OneHashPerFileTarget(String encoding, File outputDirectory, Iterable<? extends ArtifactListener> artifactListeners)
+    public OneHashPerFileTarget( String encoding, File outputDirectory,
+                                 Iterable<? extends ArtifactListener> artifactListeners, ChecksumFileFormat format )
     {
         this.encoding = encoding;
         this.outputDirectory = outputDirectory;
         this.artifactListeners = artifactListeners;
+        this.format = format;
     }
 
-    /**
-     * Build a new instance of {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.OneHashPerFileTarget}.
-     *
-     * @param encoding        the encoding to use for generated files.
-     * @param outputDirectory the files output directory.
-     * @param artifactListeners listeners which are notified every time a CSV file is created
-     * @param appendFilename add filename in generated file
-     */
-    public OneHashPerFileTarget(String encoding, File outputDirectory, Iterable<? extends ArtifactListener> artifactListeners, boolean appendFilename)
-    {
-        this.encoding = encoding;
-        this.outputDirectory = outputDirectory;
-        this.artifactListeners = artifactListeners;
-        this.appendFilename = appendFilename;
-    }
-
-    /**
-     * Build a new instance of {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.OneHashPerFileTarget}.
-     *
-     * @param encoding the encoding to use for generated files.
-     * @param artifactListeners listeners which are notified every time a CSV file is created
-     */
-    public OneHashPerFileTarget(String encoding, Iterable<? extends ArtifactListener> artifactListeners)
-    {
-        this( encoding, null, artifactListeners);
-    }
-
-    /**
-     * {@inheritDoc}
-     *
-     * @throws io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTargetInitializationException if any.
-     */
+    /** {@inheritDoc} */
+    @Override
     public void init()
         throws ExecutionTargetInitializationException
     {
@@ -117,32 +88,26 @@ public class OneHashPerFileTarget
                 throw new ExecutionTargetInitializationException(
                     "'" + outputDirectory.getPath() + "' already exists and is not a directory." );
             }
-            else
-            {
-                outputDirectory.mkdirs();
-            }
+            outputDirectory.mkdirs();
         }
     }
 
     /** {@inheritDoc} */
+    @Override
     public void write( String digest, ChecksumFile file, String algorithm )
         throws ExecutionTargetWriteException
     {
         try
         {
-            File outputFileDirectory = ( outputDirectory != null ) ? outputDirectory : file.getFile().getParentFile();
-            String fileExtension = DigesterFactory.getInstance().getFileDigester(algorithm).getFileExtension();
-            String outputFileName = file.getFile().getName() + fileExtension;
-            File outputFile = new File(outputFileDirectory.getPath(), outputFileName);
-            StringBuilder digestToPrint = new StringBuilder(digest);
-            if(appendFilename){
-                digestToPrint.append("  ");
-                digestToPrint.append(file.getFile().getName());
-            }
-            Files.write(outputFile.toPath(), digestToPrint.toString().getBytes(encoding));
+            File directory = ( outputDirectory != null ) ? outputDirectory : file.getFile().getParentFile();
+            String fileExtension = DigesterFactory.getInstance().getFileDigester( algorithm ).getFileExtension();
+            File outputFile = new File( directory, file.getFile().getName() + fileExtension );
+            Files.write( outputFile.toPath(),
+                         format.format( digest, algorithm, file.getFile().getName() ).getBytes( encoding ) );
 
-            for (ArtifactListener artifactListener : artifactListeners) {
-                artifactListener.artifactCreated(outputFile, fileExtension, file.getExtension(), file.getClassifier());
+            for ( ArtifactListener artifactListener : artifactListeners )
+            {
+                artifactListener.artifactCreated( outputFile, fileExtension, file.getExtension(), file.getClassifier() );
             }
         }
         catch ( IOException | NoSuchAlgorithmException e )
@@ -152,7 +117,8 @@ public class OneHashPerFileTarget
     }
 
     /** {@inheritDoc} */
-    public void close(String subPath)
+    @Override
+    public void close( String subPath )
     {
         // Nothing to do
     }

@@ -17,6 +17,7 @@
 package io.github.nicoulaj.maven.plugins.checksum.mojo;
 
 import io.github.nicoulaj.maven.plugins.checksum.execution.ExecutionException;
+import io.github.nicoulaj.maven.plugins.checksum.execution.target.ChecksumFileFormat;
 import org.apache.maven.model.FileSet;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -158,6 +159,20 @@ public class FilesMojo
     protected boolean failIfNoFiles;
 
     /**
+     * The format of the individual checksum files. Requires {@link #individualFiles} to be true.
+     *
+     * <ul>
+     * <li><code>plain</code>: only the digest.</li>
+     * <li><code>gnu</code>: the digest and the file name, can be verified with <code>sha256sum -c</code> and similar tools.</li>
+     * <li><code>bsd</code>: the algorithm, the file name and the digest, like <code>sha256sum --tag</code>.</li>
+     * </ul>
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.outputFormat", defaultValue = "plain" )
+    protected String outputFormat;
+
+    /**
      * Constructor.
      *
      * @param projectHelper the Maven project helper
@@ -231,6 +246,14 @@ public class FilesMojo
     protected boolean isIndividualFiles()
     {
         return individualFiles;
+    }
+
+    /** {@inheritDoc} */
+    @Override
+    protected ChecksumFileFormat getChecksumFileFormat()
+        throws ExecutionException
+    {
+        return parseFormat( outputFormat );
     }
 
     /** {@inheritDoc} */

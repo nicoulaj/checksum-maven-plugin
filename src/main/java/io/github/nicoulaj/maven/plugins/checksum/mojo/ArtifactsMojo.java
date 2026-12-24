@@ -16,6 +16,8 @@
  */
 package io.github.nicoulaj.maven.plugins.checksum.mojo;
 
+import io.github.nicoulaj.maven.plugins.checksum.execution.ExecutionException;
+import io.github.nicoulaj.maven.plugins.checksum.execution.target.ChecksumFileFormat;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -126,9 +128,25 @@ public class ArtifactsMojo
      *
      * @see #individualFiles
      * @since 1.4
+     * @deprecated Use {@link #outputFormat} with value <code>gnu</code>.
      */
+    @Deprecated
     @Parameter( defaultValue = "false" )
     protected boolean appendFilename;
+
+    /**
+     * The format of the individual checksum files. Requires {@link #individualFiles} to be true.
+     *
+     * <ul>
+     * <li><code>plain</code>: only the digest.</li>
+     * <li><code>gnu</code>: the digest and the file name, can be verified with <code>sha256sum -c</code> and similar tools.</li>
+     * <li><code>bsd</code>: the algorithm, the file name and the digest, like <code>sha256sum --tag</code>.</li>
+     * </ul>
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.outputFormat", defaultValue = "plain" )
+    protected String outputFormat;
 
     /**
      * Whether to skip checksum generation for the project's main artifact.
@@ -236,8 +254,11 @@ public class ArtifactsMojo
 
     /** {@inheritDoc} */
     @Override
-    protected boolean isAppendFilename(){
-        return this.appendFilename;
+    protected ChecksumFileFormat getChecksumFileFormat()
+        throws ExecutionException
+    {
+        ChecksumFileFormat format = parseFormat( outputFormat );
+        return appendFilename && format == ChecksumFileFormat.PLAIN ? ChecksumFileFormat.GNU : format;
     }
 
     /** {@inheritDoc} */
