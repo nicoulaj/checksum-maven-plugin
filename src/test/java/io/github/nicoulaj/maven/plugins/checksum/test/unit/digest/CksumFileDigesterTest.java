@@ -16,34 +16,25 @@
  */
 package io.github.nicoulaj.maven.plugins.checksum.test.unit.digest;
 
-
 import io.github.nicoulaj.maven.plugins.checksum.digest.CksumFileDigester;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Special testcase for cksum {@link io.github.nicoulaj.maven.plugins.checksum.digest.CksumFileDigester} of the empty file
- *
- * @author nicoulaj
- * @since 1.11
+ * Tests for {@link CksumFileDigester}.
  */
-public class CksumFileDigesterTest  {
-
-    /**
-     * <p>testEmptyFileCksum.</p>
-     *
-     * @throws java.lang.Exception if any.
-     */
+class CksumFileDigesterTest
+{
     @Test
-    public void testEmptyFileCksum() throws Exception {
-        File empty_file = File.createTempFile("empty_file", null);
-
-        CksumFileDigester cksumDigester=new CksumFileDigester();
-        String cksumEmpty = cksumDigester.calculate(empty_file);
-
-        Assert.assertEquals("4294967295", cksumEmpty);
-
+    void emptyFile( @TempDir Path directory )
+        throws Exception
+    {
+        Path file = Files.createFile( directory.resolve( "empty" ) );
+        assertEquals( "4294967295", new CksumFileDigester().calculate( file.toFile() ) );
     }
 }
