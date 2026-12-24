@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,10 +45,10 @@ public final class DependenciesSummary
      * Read a summary file. Incomplete files are rejected, otherwise some dependencies would silently not be verified.
      *
      * @param file the summary file.
-     * @return the digests by algorithm, by file name.
+     * @return the digests by algorithm, by file name. Several dependencies can have the same file name.
      * @throws ExecutionException if the file can not be read or is incomplete.
      */
-    public static Map<String, Map<String, String>> read( File file )
+    public static Map<String, List<Map<String, String>>> read( File file )
         throws ExecutionException
     {
         List<String> lines;
@@ -61,7 +62,7 @@ public final class DependenciesSummary
         }
 
         String[] header = {};
-        Map<String, Map<String, String>> digests = new HashMap<>();
+        Map<String, List<Map<String, String>>> digests = new HashMap<>();
         for ( String line : lines )
         {
             String[] columns = line.split( CsvSummaryFileTarget.CSV_COLUMN_SEPARATOR, -1 );
@@ -76,7 +77,7 @@ public final class DependenciesSummary
                     throw new ExecutionException( "The summary file " + file + " must start with a header giving the algorithms, "
                                                       + "for example '" + HEADER_START + ",SHA-256'." );
                 }
-                digests.put( columns[0], readDigests( file, header, columns ) );
+                digests.computeIfAbsent( columns[0], name -> new ArrayList<>() ).add( readDigests( file, header, columns ) );
             }
         }
         return digests;

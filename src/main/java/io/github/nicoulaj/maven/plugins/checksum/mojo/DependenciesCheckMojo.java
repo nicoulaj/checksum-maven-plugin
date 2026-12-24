@@ -170,7 +170,7 @@ public class DependenciesCheckMojo extends AbstractMojo
       {
         File summaryFile = findSummaryFile();
         // 1. read summeryFile
-        Map<String, Map<String, String>> summaryFileContent = DependenciesSummary.read(summaryFile);
+        Map<String, List<Map<String, String>>> summaryFileContent = DependenciesSummary.read(summaryFile);
 
         // 2. dependency check
         checkDependencies(summaryFileContent);
@@ -213,7 +213,7 @@ public class DependenciesCheckMojo extends AbstractMojo
     return Arrays.asList(packagings).contains(projectPackaging);
   }
 
-  private void checkDependencies(Map<String, Map<String, String>> summaryFileContent)
+  private void checkDependencies(Map<String, List<Map<String, String>>> summaryFileContent)
     throws ExecutionException
   {
     for ( Artifact artifact : getArtifactsToProcess() )
@@ -222,15 +222,33 @@ public class DependenciesCheckMojo extends AbstractMojo
       {
         throw new ExecutionException("Artifact " + artifact + " has no file, it can not be checked.");
       }
-      Map<String, String> fileHashcodes = summaryFileContent.get(artifact.getFile().getName());
-      if (fileHashcodes == null)
+      List<Map<String, String>> candidates = summaryFileContent.get(artifact.getFile().getName());
+      if (candidates == null)
       {
         throw new ExecutionException("Artifact " + artifact + " is not in summary file content!");
       }
 
-      for ( Map.Entry<String, String> fileHashcode : fileHashcodes.entrySet() )
+      // Artifacts with different groupIds can have the same file name, one of the lines must match.
+      ExecutionException failure = null;
+      for ( Map<String, String> fileHashcodes : candidates )
       {
-        process(fileHashcode.getKey(), artifact, fileHashcode.getValue());
+        try
+        {
+          for ( Map.Entry<String, String> fileHashcode : fileHashcodes.entrySet() )
+          {
+            process(fileHashcode.getKey(), artifact, fileHashcode.getValue());
+          }
+          failure = null;
+          break;
+        }
+        catch (ExecutionException e)
+        {
+          failure = e;
+        }
+      }
+      if (failure != null)
+      {
+        throw failure;
       }
     }
   }

@@ -24,6 +24,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -56,8 +57,17 @@ class DependenciesSummaryTest
     void readsDigests()
         throws Exception
     {
-        assertEquals( Map.of( "a.jar", Map.of( "MD5", "1", "SHA-256", "2" ), "b.jar", Map.of( "MD5", "3", "SHA-256", "4" ) ),
+        assertEquals( Map.of( "a.jar", List.of( Map.of( "MD5", "1", "SHA-256", "2" ) ),
+                              "b.jar", List.of( Map.of( "MD5", "3", "SHA-256", "4" ) ) ),
                       DependenciesSummary.read( summary( "#File,MD5,SHA-256\na.jar,1,2\nb.jar,3,4\n\n" ).toFile() ) );
+    }
+
+    @Test
+    void keepsFilesWithTheSameName()
+        throws Exception
+    {
+        assertEquals( Map.of( "a.jar", List.of( Map.of( "MD5", "1" ), Map.of( "MD5", "2" ) ) ),
+                      DependenciesSummary.read( summary( "#File,MD5\na.jar,1\na.jar,2\n" ).toFile() ) );
     }
 
     @Test
