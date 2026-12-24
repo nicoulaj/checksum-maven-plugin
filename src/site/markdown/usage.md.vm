@@ -45,4 +45,8 @@ To use ${project.artifactId} as a part of your project build, declare it as any 
     </project>
 
 
+The plugin requires Maven ${project.properties["maven.version"]} and Java ${project.properties["java.level"]} or later.
+
+All goals can be skipped with `-Dchecksum.skip=true`.
+
 See the examples sections for concrete examples of use.

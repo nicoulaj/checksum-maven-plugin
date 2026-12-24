@@ -50,3 +50,7 @@ you can take a look into the following examples:
 * [Using custom checksum algorithms](./examples/using-custom-checksum-algorithms.html)
 
 * [Check project dependencies checksums](./examples/check-project-dependencies-checksums.html)
+
+* [Verifying files with standard tools](./examples/verifying-files-with-standard-tools.html)
+
+Upgrading from version 1.x? See [Migrating to version 2](./migrating-to-version-2.html).
