@@ -17,7 +17,7 @@
 Generating checksum summary files
 =================================
 
-Rather than generating individual files in the form <<<file.algorithm>>>, the plugin can gather hashcodes in CSV or
+Rather than generating individual files in the form `file.algorithm`, the plugin can gather hashcodes in CSV or
 XML files:
 
     <project>

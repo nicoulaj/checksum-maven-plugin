@@ -77,7 +77,7 @@ Dependencies can be filtered by scope and type:
               <types>
                 <type>jar</type>
               </types>
-			  <csvSummaryFile>dependencies-checksums.csv</csvSummaryFile>
+              <csvSummaryFile>dependencies-checksums.csv</csvSummaryFile>
             </configuration>
           </plugin>
           ...
