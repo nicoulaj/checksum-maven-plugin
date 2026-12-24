@@ -335,6 +335,7 @@
           <cloneClean>true</cloneClean>
           <reportsDirectory>${project.build.directory}/it/reports</reportsDirectory>
           <addTestClassPath>true</addTestClassPath>
+          <streamLogsOnFailures>true</streamLogsOnFailures>
           <goals>
             <goal>clean</goal>
             <goal>install</goal>
