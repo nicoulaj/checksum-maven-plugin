@@ -20,7 +20,6 @@ import io.github.nicoulaj.maven.plugins.checksum.digest.DigesterException;
 import io.github.nicoulaj.maven.plugins.checksum.digest.DigesterFactory;
 import io.github.nicoulaj.maven.plugins.checksum.digest.FileDigester;
 import io.github.nicoulaj.maven.plugins.checksum.execution.ExecutionException;
-import io.github.nicoulaj.maven.plugins.checksum.execution.target.CsvSummaryFileTarget;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoFailureException;
@@ -31,11 +30,7 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.FileUtils;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
@@ -175,7 +170,7 @@ public class DependenciesCheckMojo extends AbstractMojo
       {
         File summaryFile = findSummaryFile();
         // 1. read summeryFile
-        Map<String, Map<String, String>> summaryFileContent = readSummaryFile(summaryFile);
+        Map<String, Map<String, String>> summaryFileContent = DependenciesSummary.read(summaryFile);
 
         // 2. dependency check
         checkDependencies(summaryFileContent);
@@ -313,67 +308,4 @@ public class DependenciesCheckMojo extends AbstractMojo
       allModules(module, result);
     }
   }
-
-  /**
-   * Read the summary file
-   *
-   * @param outputFile the summary file
-   * @return the summary content (<filename, <algo, checksum>>)
-   * @throws ExecutionException if an error happens while running the execution.
-   */
-  private Map<String, Map<String, String>> readSummaryFile(File outputFile) throws ExecutionException
-  {
-    List<String> algorithms = new ArrayList<>();
-    Map<String, Map<String, String>> filesHashcodes = new HashMap<>();
-      try ( BufferedReader reader = Files.newBufferedReader( outputFile.toPath(), StandardCharsets.UTF_8 ) )
-      {
-          String line;
-          while ( ( line = reader.readLine() ) != null )
-          {
-              // Read the CVS file header
-              if ( isFileHeader( line ) )
-              {
-                  readFileHeader( line, algorithms );
-              }
-              else
-              {
-                  // Read the dependencies checksums
-                  readDependenciesChecksums( line, algorithms, filesHashcodes );
-              }
-          }
-      }
-      catch ( IOException e )
-      {
-          throw new ExecutionException( e.getMessage() );
-      }
-
-    return filesHashcodes;
-  }
-
-  private boolean isFileHeader(String line)
-  {
-    return line.startsWith(CsvSummaryFileTarget.CSV_COMMENT_MARKER + "File");
-  }
-
-  private void readFileHeader(String line, List<String> algorithms)
-  {
-    // #File,sha1,md5,...
-    String[] split = line.split(CsvSummaryFileTarget.CSV_COLUMN_SEPARATOR);
-    algorithms.addAll( Arrays.asList( split ).subList( 1, split.length ) );
-  }
-
-  private void readDependenciesChecksums(String line,
-                                         List<String> algorithms,
-                                         Map<String, Map<String, String>> filesHashcodes)
-  {
-    String[] split = line.split(CsvSummaryFileTarget.CSV_COLUMN_SEPARATOR);
-    String fileName = split[0];
-    Map<String, String> fileHashcodes = new HashMap<>();
-    for ( int i = 1 ; i < split.length ; i++ )
-    {
-      fileHashcodes.put(algorithms.get(i - 1), split[i]);
-    }
-    filesHashcodes.put(fileName, fileHashcodes);
-  }
-
 }
