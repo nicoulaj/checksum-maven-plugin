@@ -90,6 +90,16 @@ class SummaryFileTargetsTest
     }
 
     @Test
+    void shasumWithoutFiles()
+        throws Exception
+    {
+        ShasumSummaryFileTarget target = new ShasumSummaryFileTarget( summary, "UTF-8", List.of() );
+        target.init();
+        target.close( null );
+        assertEquals( "", read() );
+    }
+
+    @Test
     void xml()
         throws Exception
     {

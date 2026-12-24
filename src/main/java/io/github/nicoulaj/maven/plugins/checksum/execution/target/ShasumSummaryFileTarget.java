@@ -57,7 +57,7 @@ public class ShasumSummaryFileTarget
         throws ExecutionTargetCloseException
     {
         // The format has no room for the algorithm name.
-        if ( algorithms.size() != 1 )
+        if ( algorithms.size() > 1 )
         {
             throw new ExecutionTargetCloseException( "Must use only one type of hash" );
         }
