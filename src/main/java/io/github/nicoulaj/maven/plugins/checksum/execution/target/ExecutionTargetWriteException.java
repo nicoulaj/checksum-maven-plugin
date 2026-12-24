@@ -2,7 +2,7 @@
  * ====================================================================
  * checksum-maven-plugin
  * ====================================================================
- * Copyright (C) 2010 - 2016 Julien Nicoulaud <julien.nicoulaud@gmail.com>
+ * Copyright © 2010-2026 checksum-maven-plugin contributors
  * ====================================================================
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,6 @@ import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @see ExecutionTarget#write(String, ChecksumFile, String)
  * @since 1.0
- * @version $Id: $Id
  */
 public class ExecutionTargetWriteException
     extends Exception

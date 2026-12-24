@@ -34,7 +34,6 @@ import java.io.File;
  * {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTarget}.
  *
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
- * @version $Id: $Id
  * @since 1.11
  */
 public class MavenLogTargetTest

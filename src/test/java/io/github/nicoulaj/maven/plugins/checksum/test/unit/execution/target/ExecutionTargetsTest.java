@@ -40,7 +40,6 @@ import java.util.Collections;
  *
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @since 1.0
- * @version $Id: $Id
  */
 @RunWith( Parameterized.class )
 public class ExecutionTargetsTest

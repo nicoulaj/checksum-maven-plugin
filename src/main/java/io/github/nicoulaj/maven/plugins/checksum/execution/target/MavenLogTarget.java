@@ -2,7 +2,7 @@
  * ====================================================================
  * checksum-maven-plugin
  * ====================================================================
- * Copyright (C) 2010 - 2016 Julien Nicoulaud <julien.nicoulaud@gmail.com>
+ * Copyright © 2010-2026 checksum-maven-plugin contributors
  * ====================================================================
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,6 @@ import org.apache.maven.plugin.logging.Log;
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @see org.apache.maven.plugin.logging.Log
  * @since 1.0
- * @version $Id: $Id
  */
 public class MavenLogTarget
     implements ExecutionTarget

@@ -35,7 +35,6 @@ import java.util.List;
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @see io.github.nicoulaj.maven.plugins.checksum.digest.DigesterFactory
  * @since 1.0
- * @version $Id: $Id
  */
 @RunWith( Parameterized.class )
 public class ChecksumFactoryDigestersTest

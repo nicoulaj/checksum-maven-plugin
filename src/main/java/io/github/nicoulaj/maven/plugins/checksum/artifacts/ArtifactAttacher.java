@@ -1,6 +1,6 @@
 /*
- * checksum-maven-plugin - http://checksum-maven-plugin.nicoulaj.net
- * Copyright © 2010-2021 checksum-maven-plugin contributors
+ * checksum-maven-plugin - https://github.com/nicoulaj/checksum-maven-plugin
+ * Copyright © 2010-2026 checksum-maven-plugin contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,6 @@ import java.io.File;
  * <p>ArtifactAttacher class.</p>
  *
  * @author nicoulaj
- * @version $Id: $Id
  */
 public class ArtifactAttacher implements ArtifactListener {
     private final MavenProject project;

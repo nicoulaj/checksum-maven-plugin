@@ -29,7 +29,6 @@ import java.security.NoSuchAlgorithmException;
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @see io.github.nicoulaj.maven.plugins.checksum.digest.DigesterFactory
  * @since 1.0
- * @version $Id: $Id
  */
 public class ChecksumFactoryTest
 {
