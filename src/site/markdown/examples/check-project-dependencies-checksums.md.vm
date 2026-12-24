@@ -80,3 +80,19 @@ Dependencies can be filtered by scope and type:
       </build>
       ...
     </project>
+
+
+Filtering by groupId and artifactId
+-----------------------------------
+
+Dependencies can be filtered with comma-separated lists. A groupId also matches its sub-groups, and exclusions take
+precedence:
+
+    <configuration>
+      <includeGroupIds>org.apache.maven,org.codehaus</includeGroupIds>
+      <excludeGroupIds>org.codehaus.mojo</excludeGroupIds>
+      <includeArtifactIds>...</includeArtifactIds>
+      <excludeArtifactIds>...</excludeArtifactIds>
+    </configuration>
+
+Use the same filters for the `dependencies` and `check` goals.

@@ -112,6 +112,38 @@ public class DependenciesCheckMojo extends AbstractMojo
   protected boolean transitive;
 
   /**
+   * Comma-separated list of groupIds to include, as prefixes. All groupIds are included by default.
+   *
+   * @since 2.0.0
+   */
+  @Parameter( property = "checksum.includeGroupIds" )
+  protected String includeGroupIds;
+
+  /**
+   * Comma-separated list of groupIds to exclude, as prefixes. Takes precedence over {@link #includeGroupIds}.
+   *
+   * @since 2.0.0
+   */
+  @Parameter( property = "checksum.excludeGroupIds" )
+  protected String excludeGroupIds;
+
+  /**
+   * Comma-separated list of artifactIds to include. All artifactIds are included by default.
+   *
+   * @since 2.0.0
+   */
+  @Parameter( property = "checksum.includeArtifactIds" )
+  protected String includeArtifactIds;
+
+  /**
+   * Comma-separated list of artifactIds to exclude. Takes precedence over {@link #includeArtifactIds}.
+   *
+   * @since 2.0.0
+   */
+  @Parameter( property = "checksum.excludeArtifactIds" )
+  protected String excludeArtifactIds;
+
+  /**
    * Flag used to suppress execution.
    */
   @Parameter(property = "checksum.skip", defaultValue = "false")
@@ -219,6 +251,7 @@ public class DependenciesCheckMojo extends AbstractMojo
     allModules(project, allProjectModules);
 
     Set<Artifact> artifacts = transitive ? project.getArtifacts() : project.getDependencyArtifacts();
+    artifacts = DependencyFilters.filter(artifacts, includeGroupIds, excludeGroupIds, includeArtifactIds, excludeArtifactIds);
     for ( Artifact artifact : artifacts )
     {
       if (!allProjectModules.contains(artifact) && (scopes == null || scopes.contains(artifact.getScope()))
