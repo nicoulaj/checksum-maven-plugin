@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import net.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
+import io.github.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
 
 try
 {

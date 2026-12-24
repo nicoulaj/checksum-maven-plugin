@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import net.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
+import io.github.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
 
 try
 {
@@ -28,7 +28,7 @@ try
   helper.assertBuildLogContains( "checksum-maven-plugin" );
 
   // Look for the right log message.
-  helper.assertBuildLogContains( "The parameters 'fileSets' for goal net.nicoulaj.maven.plugins:checksum-maven-plugin" );
+  helper.assertBuildLogContains( "The parameters 'fileSets' for goal io.github.nicoulaj:checksum-maven-plugin" );
 
 }
 catch ( Exception e )

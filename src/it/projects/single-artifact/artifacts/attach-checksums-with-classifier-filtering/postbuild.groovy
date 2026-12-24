@@ -14,7 +14,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import net.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
+import io.github.nicoulaj.maven.plugins.checksum.test.integration.PostBuildScriptHelper
 
 // Instantiate a helper.
 PostBuildScriptHelper helper = new PostBuildScriptHelper( basedir, localRepositoryPath, context )
@@ -29,6 +29,6 @@ helper.assertBuildLogContains( "checksum-maven-plugin" );
 helper.assertFileDoesNotExist( "target/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT.jar.sha512" )
 helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-sources.jar.sha512" )
 helper.assertFileDoesNotExist( "target/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-javadoc.jar.sha512" )
-helper.assertFileDoesNotExistInLocalRepo( "net/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT.jar.sha512" )
-helper.assertFileIsNotEmptyInLocalRepo( "net/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-sources.jar.sha512" )
-helper.assertFileDoesNotExistInLocalRepo( "net/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-javadoc.jar.sha512" )
+helper.assertFileDoesNotExistInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT.jar.sha512" )
+helper.assertFileIsNotEmptyInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-sources.jar.sha512" )
+helper.assertFileDoesNotExistInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/single-artifact.artifacts.attach-checksums-with-classifier-filtering/1.0-SNAPSHOT/single-artifact.artifacts.attach-checksums-with-classifier-filtering-1.0-SNAPSHOT-javadoc.jar.sha512" )
