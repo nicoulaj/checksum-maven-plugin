@@ -103,7 +103,7 @@ public class OneHashPerFileTarget
             String fileExtension = DigesterFactory.getInstance().getFileDigester( algorithm ).getFileExtension();
             File outputFile = new File( directory, file.getFile().getName() + fileExtension );
             Files.write( outputFile.toPath(),
-                         format.format( digest, algorithm, file.getFile().getName() ).getBytes( encoding ) );
+                         format.format( digest, algorithm, file.getPublishedName() ).getBytes( encoding ) );
 
             for ( ArtifactListener artifactListener : artifactListeners )
             {

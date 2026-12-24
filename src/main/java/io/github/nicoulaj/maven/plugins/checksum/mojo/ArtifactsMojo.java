@@ -149,6 +149,16 @@ public class ArtifactsMojo
     protected String outputFormat;
 
     /**
+     * Whether checksum files in <code>gnu</code> or <code>bsd</code> format refer to artifacts by the name they have in
+     * Maven repositories (<code>artifactId-version-classifier.extension</code>) rather than by their name in the build
+     * directory. Defaults to the value of {@link #attachChecksums}, because attached checksums end up in a repository.
+     *
+     * @since 2.0.0
+     */
+    @Parameter
+    protected Boolean useRepositoryFileNames;
+
+    /**
      * Whether to skip checksum generation for the project's main artifact.
      */
     @Parameter( defaultValue = "false" )
@@ -195,7 +205,7 @@ public class ArtifactsMojo
         // Add project main artifact.
         if ( !excludeMainArtifact && hasValidFile( project.getArtifact() ) )
         {
-            files.add( new ChecksumFile( "", project.getArtifact().getFile(), project.getArtifact().getArtifactHandler().getExtension(), null ) );
+            files.add( toChecksumFile( project.getArtifact(), null ) );
         }
 
         // Add projects attached.
@@ -208,11 +218,23 @@ public class ArtifactsMojo
             {
                 if ( hasValidFile( artifact ) )
                 {
-                    files.add( new ChecksumFile( "", artifact.getFile(), artifact.getArtifactHandler().getExtension(), artifact.getClassifier() ) );
+                    files.add( toChecksumFile( artifact, artifact.getClassifier() ) );
                 }
             }
         }
         return files;
+    }
+
+    private ChecksumFile toChecksumFile( Artifact artifact, String classifier )
+    {
+        String extension = artifact.getArtifactHandler().getExtension();
+        String publishedName = null;
+        if ( useRepositoryFileNames != null ? useRepositoryFileNames : attachChecksums )
+        {
+            publishedName = artifact.getArtifactId() + "-" + artifact.getBaseVersion()
+                + ( classifier == null || classifier.isEmpty() ? "" : "-" + classifier ) + "." + extension;
+        }
+        return new ChecksumFile( "", artifact.getFile(), extension, classifier, publishedName );
     }
 
     /**

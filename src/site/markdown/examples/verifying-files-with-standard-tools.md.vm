@@ -33,3 +33,11 @@ with tools such as `sha256sum`:
 Then, from the directory containing the file:
 
     sha256sum -c example-1.0.jar.sha256
+
+
+File names
+----------
+
+The name of an artifact in the build directory can differ from its name in Maven repositories, for example when
+`finalName` is customized. The `artifacts` goal uses the name in Maven repositories if `attachChecksums` is set, and the
+name in the build directory otherwise. Set `useRepositoryFileNames` to choose explicitly.

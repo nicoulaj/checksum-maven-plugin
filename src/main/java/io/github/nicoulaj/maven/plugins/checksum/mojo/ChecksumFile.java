@@ -26,39 +26,83 @@ import java.io.File;
  */
 public class ChecksumFile
 {
-	protected final String basePath;
+    /**
+     * The base path of the file.
+     */
+    protected final String basePath;
 
+    /**
+     * The file.
+     */
     protected final File file;
 
+    /**
+     * The artifact extension, if any.
+     */
     protected final String extension;
 
+    /**
+     * The artifact classifier, if any.
+     */
     protected final String classifier;
 
-	/**
-	 * <p>Constructor for ChecksumFile.</p>
-	 *
-	 * @param basePath a {@link java.lang.String} object
-	 * @param file a {@link java.io.File} object
-	 * @param extension a {@link java.lang.String} object
-	 * @param classifier a {@link java.lang.String} object
-	 */
-	public ChecksumFile(String basePath, File file, String extension, String classifier)
-	{
-		this.basePath = basePath;
+    /**
+     * The name to write in checksum files, null to use the name of the file on disk.
+     */
+    private final String publishedName;
+
+    /**
+     * <p>Constructor for ChecksumFile.</p>
+     *
+     * @param basePath a {@link java.lang.String} object
+     * @param file a {@link java.io.File} object
+     * @param extension a {@link java.lang.String} object
+     * @param classifier a {@link java.lang.String} object
+     */
+    public ChecksumFile(String basePath, File file, String extension, String classifier)
+    {
+        this( basePath, file, extension, classifier, null );
+    }
+
+    /**
+     * Constructor.
+     *
+     * @param basePath      the base path of the file.
+     * @param file          the file.
+     * @param extension     the artifact extension, if any.
+     * @param classifier    the artifact classifier, if any.
+     * @param publishedName the name to write in checksum files, null to use the name of the file on disk.
+     * @since 2.0.0
+     */
+    public ChecksumFile(String basePath, File file, String extension, String classifier, String publishedName)
+    {
+        this.basePath = basePath;
         this.file = file;
         this.extension = extension;
         this.classifier = classifier;
-	}
+        this.publishedName = publishedName;
+    }
 
-	/**
-	 * <p>Getter for the field <code>basePath</code>.</p>
-	 *
-	 * @return a {@link java.lang.String} object
-	 */
-	public String getBasePath()
-	{
-		return basePath;
-	}
+    /**
+     * Get the name to write in checksum files.
+     *
+     * @return the name to write in checksum files.
+     * @since 2.0.0
+     */
+    public String getPublishedName()
+    {
+        return publishedName != null ? publishedName : file.getName();
+    }
+
+    /**
+     * <p>Getter for the field <code>basePath</code>.</p>
+     *
+     * @return a {@link java.lang.String} object
+     */
+    public String getBasePath()
+    {
+        return basePath;
+    }
 
     /**
      * <p>Getter for the field <code>file</code>.</p>
@@ -90,37 +134,37 @@ public class ChecksumFile
         return classifier;
     }
 
-	/**
-	 * <p>getRelativePath.</p>
-	 *
-	 * @param file a {@link io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile} object
-	 * @param subPath a {@link java.lang.String} object
-	 * @return a {@link java.lang.String} object
-	 */
-	public String getRelativePath(ChecksumFile file, String subPath)
-	{
-		String filePath = file.getFile().getName();
+    /**
+     * <p>getRelativePath.</p>
+     *
+     * @param file a {@link io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile} object
+     * @param subPath a {@link java.lang.String} object
+     * @return a {@link java.lang.String} object
+     */
+    public String getRelativePath(ChecksumFile file, String subPath)
+    {
+        String filePath = file.getFile().getName();
 
-		if ( subPath != null ) {
-			if ( file.getBasePath() != null && !file.getBasePath().isEmpty() )
-			{
-				String basePath = file.getBasePath();
+        if ( subPath != null ) {
+            if ( file.getBasePath() != null && !file.getBasePath().isEmpty() )
+            {
+                String basePath = file.getBasePath();
 
-				if ( !basePath.endsWith( System.getProperty("file.separator") ) )
-					basePath = basePath + System.getProperty("file.separator");
+                if ( !basePath.endsWith( System.getProperty("file.separator") ) )
+                    basePath = basePath + System.getProperty("file.separator");
 
-				filePath = file.getFile().getPath().replace(basePath, "");
+                filePath = file.getFile().getPath().replace(basePath, "");
 
-				if ( !subPath.isEmpty() )
-				{
-					if ( !subPath.endsWith( System.getProperty("file.separator") ) )
-						subPath = subPath + System.getProperty("file.separator");
+                if ( !subPath.isEmpty() )
+                {
+                    if ( !subPath.endsWith( System.getProperty("file.separator") ) )
+                        subPath = subPath + System.getProperty("file.separator");
 
-					filePath = filePath.replace(subPath, "");
-				}
-			}
-		}
+                    filePath = filePath.replace(subPath, "");
+                }
+            }
+        }
 
-		return filePath;
-	}
+        return filePath;
+    }
 }

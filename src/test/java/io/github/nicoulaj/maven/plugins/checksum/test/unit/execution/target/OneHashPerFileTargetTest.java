@@ -37,10 +37,10 @@ class OneHashPerFileTargetTest
     @TempDir
     Path directory;
 
-    private String write( ChecksumFileFormat format, String algorithm, String extension )
+    private String write( ChecksumFileFormat format, String algorithm, String extension, String publishedName )
         throws Exception
     {
-        ChecksumFile file = new ChecksumFile( "", directory.resolve( "a.jar" ).toFile(), "jar", null );
+        ChecksumFile file = new ChecksumFile( "", directory.resolve( "a.jar" ).toFile(), "jar", null, publishedName );
         new OneHashPerFileTarget( "UTF-8", null, List.of(), format ).write( "abc", file, algorithm );
         return Files.readString( directory.resolve( "a.jar" + extension ) );
     }
@@ -49,10 +49,17 @@ class OneHashPerFileTargetTest
     void formats()
         throws Exception
     {
-        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256" ) );
-        assertEquals( "abc  a.jar\n", write( ChecksumFileFormat.GNU, "SHA-256", ".sha256" ) );
-        assertEquals( "SHA256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA-256", ".sha256" ) );
-        assertEquals( "SHA3-256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA3-256", ".sha3256" ) );
+        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256", null ) );
+        assertEquals( "abc  a.jar\n", write( ChecksumFileFormat.GNU, "SHA-256", ".sha256", null ) );
+        assertEquals( "SHA256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA-256", ".sha256", null ) );
+        assertEquals( "SHA3-256 (a.jar) = abc\n", write( ChecksumFileFormat.BSD, "SHA3-256", ".sha3256", null ) );
+    }
+
+    @Test
+    void usesPublishedName()
+        throws Exception
+    {
+        assertEquals( "abc  b-1.0.jar\n", write( ChecksumFileFormat.GNU, "SHA-256", ".sha256", "b-1.0.jar" ) );
     }
 
     @Test
@@ -60,7 +67,7 @@ class OneHashPerFileTargetTest
         throws Exception
     {
         Files.writeString( directory.resolve( "a.jar.sha256" ), "a much longer previous content" );
-        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256" ) );
+        assertEquals( "abc", write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256", null ) );
     }
 
     @Test
