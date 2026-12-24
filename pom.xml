@@ -84,6 +84,7 @@
     <plexus-xml.version>3.1.2</plexus-xml.version> <!-- 3.x is the line for Maven 3 plugins, 4.x requires Maven 4 -->
 
     <!-- Plugins -->
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     <doxia-module-markdown.version>2.2.0</doxia-module-markdown.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <license-maven-plugin.version>5.1.2</license-maven-plugin.version>
@@ -93,6 +94,7 @@
     <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <maven-fluido-skin.version>2.1.0</maven-fluido-skin.version>
+    <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
     <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
@@ -423,6 +425,61 @@
       <properties>
         <invoker.skip>true</invoker.skip>
       </properties>
+    </profile>
+
+    <!-- Build, sign and publish to Maven Central, see CONTRIBUTING.md -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>${maven-source-plugin.version}</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>${maven-gpg-plugin.version}</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>${central-publishing-maven-plugin.version}</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+              <waitUntil>validated</waitUntil>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
     </profile>
 
   </profiles>
