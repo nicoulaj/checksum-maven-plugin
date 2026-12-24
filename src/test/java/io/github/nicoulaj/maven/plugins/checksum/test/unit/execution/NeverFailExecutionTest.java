@@ -27,8 +27,10 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -78,5 +80,35 @@ class NeverFailExecutionTest
         execution.run();
 
         assertTrue( Files.readString( summary ).contains( "file," ) );
+    }
+
+    @Test
+    void reportsErrorsAndWritesTheOtherDigests( @TempDir Path directory )
+        throws Exception
+    {
+        Path file = Files.writeString( directory.resolve( "file" ), "content" );
+        Path summary = directory.resolve( "summary.csv" );
+        List<String> warnings = new ArrayList<>();
+
+        NeverFailExecution execution = new NeverFailExecution( new SystemStreamLog()
+        {
+            @Override
+            public void warn( CharSequence content )
+            {
+                warnings.add( content.toString() );
+            }
+        } );
+        execution.setAlgorithms( List.of( "FOO", "MD5" ) );
+        execution.addFile( new ChecksumFile( "", directory.resolve( "missing" ).toFile(), null, null ) );
+        execution.addFile( new ChecksumFile( "", file.toFile(), null, null ) );
+        execution.addTarget( new FailingTarget( true ) );
+        execution.addTarget( new CsvSummaryFileTarget( summary.toFile(), "UTF-8", List.of() ) );
+        execution.run();
+
+        assertEquals( List.of( "#File,MD5", "file,9a0364b9e99bb480dd25e1f0284c8555" ), Files.readAllLines( summary ) );
+        assertEquals( 5, warnings.size(), warnings::toString );
+        assertEquals( "Unsupported algorithm FOO.", warnings.get( 0 ) );
+        assertTrue( warnings.get( 1 ).startsWith( "Unable to calculate MD5 hash for missing: " ), warnings.get( 1 ) );
+        assertEquals( List.of( "Unsupported algorithm FOO.", "write failed", "close failed" ), warnings.subList( 2, 5 ) );
     }
 }

@@ -124,4 +124,20 @@ class SummaryFileTargetsTest
                             </file>
                           </files>""", write( new XmlSummaryFileTarget( summary, "UTF-8", List.of() ), "MD5" ) );
     }
+
+    @Test
+    void failsWhenTheFileCanNotBeWritten()
+    {
+        assertCloseFails( directory.toFile(), "Failed writing to output summary file" );
+        assertCloseFails( new File( summary, "child/summary" ), "Could not create summary file parent directory" );
+    }
+
+    private static void assertCloseFails( File file, String message )
+    {
+        CsvSummaryFileTarget target = new CsvSummaryFileTarget( file, "UTF-8", List.of() );
+        target.init();
+        ExecutionTargetCloseException e =
+            assertThrows( ExecutionTargetCloseException.class, () -> target.close( null ) );
+        assertEquals( message, e.getMessage() );
+    }
 }

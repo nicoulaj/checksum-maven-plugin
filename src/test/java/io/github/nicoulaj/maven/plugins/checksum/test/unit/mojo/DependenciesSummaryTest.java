@@ -86,4 +86,12 @@ class DependenciesSummaryTest
         assertRejected( "#File,SHA-256\na.jar\n", "no SHA-256 digest for a.jar" );
         assertRejected( "#File,MD5,SHA-256\na.jar,1\n", "no SHA-256 digest for a.jar" );
     }
+
+    @Test
+    void rejectsUnreadableFile()
+    {
+        ExecutionException e =
+            assertThrows( ExecutionException.class, () -> DependenciesSummary.read( directory.toFile() ) );
+        assertTrue( e.getMessage().contains( "Could not read the summary file" ), e.getMessage() );
+    }
 }

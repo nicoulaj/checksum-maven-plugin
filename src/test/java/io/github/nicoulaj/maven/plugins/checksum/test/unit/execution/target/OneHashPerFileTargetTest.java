@@ -17,6 +17,7 @@
 package io.github.nicoulaj.maven.plugins.checksum.test.unit.execution.target;
 
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.ChecksumFileFormat;
+import io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTargetWriteException;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.OneHashPerFileTarget;
 import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
 import org.junit.jupiter.api.Test;
@@ -77,5 +78,14 @@ class OneHashPerFileTargetTest
         IllegalArgumentException e =
             assertThrows( IllegalArgumentException.class, () -> ChecksumFileFormat.of( "foo" ) );
         assertEquals( "Unsupported output format 'foo', supported formats are plain, gnu, bsd.", e.getMessage() );
+    }
+
+    @Test
+    void failsWhenTheFileCanNotBeWritten()
+        throws Exception
+    {
+        Files.createDirectory( directory.resolve( "a.jar.sha256" ) );
+        assertThrows( ExecutionTargetWriteException.class,
+                      () -> write( ChecksumFileFormat.PLAIN, "SHA-256", ".sha256", null ) );
     }
 }
