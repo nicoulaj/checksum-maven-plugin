@@ -50,23 +50,18 @@ public class CRC32FileDigester
     public String calculate( File file )
         throws DigesterException
     {
-        CheckedInputStream cis;
-        try
+        try ( CheckedInputStream cis = new CheckedInputStream( new FileInputStream( file ), new CRC32() ) )
         {
-            cis = new CheckedInputStream( new FileInputStream( file ), new CRC32() );
-        }
-        catch ( FileNotFoundException e )
-        {
-            throw new DigesterException( "Unable to read " + file.getPath() + ": " + e.getMessage() );
-        }
-
-        byte[] buf = new byte[STREAMING_BUFFER_SIZE];
-        try
-        {
+            byte[] buf = new byte[STREAMING_BUFFER_SIZE];
             while ( cis.read( buf ) >= 0 )
             {
                 continue;
             }
+            return Long.toString( cis.getChecksum().getValue() );
+        }
+        catch ( FileNotFoundException e )
+        {
+            throw new DigesterException( "Unable to read " + file.getPath() + ": " + e.getMessage() );
         }
         catch ( IOException e )
         {
@@ -74,7 +69,5 @@ public class CRC32FileDigester
                 "Unable to calculate the " + getAlgorithm() + " hashcode for " + file.getPath() + ": "
                     + e.getMessage() );
         }
-
-        return Long.toString( cis.getChecksum().getValue() );
     }
 }
