@@ -18,6 +18,7 @@ package io.github.nicoulaj.maven.plugins.checksum.test.unit.execution.target;
 
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.AbstractSummaryFileTarget;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.CsvSummaryFileTarget;
+import io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTargetCloseException;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.ShasumSummaryFileTarget;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.XmlSummaryFileTarget;
 import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
@@ -32,6 +33,8 @@ import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Tests for the {@link AbstractSummaryFileTarget} implementations.
@@ -97,6 +100,14 @@ class SummaryFileTargetsTest
         target.init();
         target.close( null );
         assertEquals( "", read() );
+    }
+
+    @Test
+    void shasumRejectsSeveralAlgorithms()
+    {
+        ExecutionTargetCloseException e = assertThrows( ExecutionTargetCloseException.class, () -> write(
+            new ShasumSummaryFileTarget( summary, "UTF-8", List.of() ), "SM3", "MD5" ) );
+        assertTrue( e.getMessage().contains( "MD5, SM3" ), e.getMessage() );
     }
 
     @Test

@@ -47,3 +47,39 @@ XML files:
       </build>
       ...
     </project>
+
+
+Shasum files
+------------
+
+The plugin can also generate a file that can be verified with `sha256sum -c` and similar tools. This format supports a
+single algorithm, so use one execution per algorithm:
+
+    <executions>
+      <execution>
+        <id>sha256</id>
+        <goals>
+          <goal>artifacts</goal>
+        </goals>
+        <configuration>
+          <algorithms>
+            <algorithm>SHA-256</algorithm>
+          </algorithms>
+          <shasumSummary>true</shasumSummary>
+          <shasumSummaryFile>SHA256SUMS</shasumSummaryFile>
+        </configuration>
+      </execution>
+      <execution>
+        <id>sha512</id>
+        <goals>
+          <goal>artifacts</goal>
+        </goals>
+        <configuration>
+          <algorithms>
+            <algorithm>SHA-512</algorithm>
+          </algorithms>
+          <shasumSummary>true</shasumSummary>
+          <shasumSummaryFile>SHA512SUMS</shasumSummaryFile>
+        </configuration>
+      </execution>
+    </executions>

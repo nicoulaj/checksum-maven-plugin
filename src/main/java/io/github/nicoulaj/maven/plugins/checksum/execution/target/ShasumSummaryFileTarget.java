@@ -59,7 +59,10 @@ public class ShasumSummaryFileTarget
         // The format has no room for the algorithm name.
         if ( algorithms.size() > 1 )
         {
-            throw new ExecutionTargetCloseException( "Must use only one type of hash" );
+            throw new ExecutionTargetCloseException(
+                "The shasum summary file supports only one algorithm, but several are configured: "
+                    + String.join( ", ", algorithms )
+                    + ". Use one plugin execution per algorithm, each with its own shasumSummaryFile." );
         }
 
         StringBuilder sb = new StringBuilder();
