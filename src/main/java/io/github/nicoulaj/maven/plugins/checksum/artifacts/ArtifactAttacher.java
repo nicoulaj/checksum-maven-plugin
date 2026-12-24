@@ -49,7 +49,8 @@ public class ArtifactAttacher implements ArtifactListener {
             checksumType = checksumType.substring(1);
         }
 
-        String checksumArtifactType = artifactExtension + "." + checksumType;
+        // Summary files and files that are not artifacts have no extension of their own.
+        String checksumArtifactType = artifactExtension == null ? checksumType : artifactExtension + "." + checksumType;
         projectHelper.attachArtifact(project, checksumArtifactType, artifactClassifier, artifact);
     }
 }
