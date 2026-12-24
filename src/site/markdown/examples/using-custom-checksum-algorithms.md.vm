@@ -18,9 +18,13 @@ Using custom checksum algorithms
 ================================
 
 This plugin supports CRC and checksum algorithms provided by the
-[Java specification](http://download.oracle.com/javase/1.5.0/docs/guide/security/CryptoSpec.html#AppA)
-and the [Bouncy Castle](http://www.bouncycastle.org) library. By default, the plugin uses MD5 and SHA-1
-algorithms. Here is how to configure to use all the algorithms supported:
+[Java platform](https://docs.oracle.com/en/java/javase/17/docs/specs/security/standard-names.html#messagedigest-algorithms)
+and the [Bouncy Castle](https://www.bouncycastle.org) library. By default, the plugin uses SHA-256.
+
+MD2, MD4, MD5, SHA and SHA-1 are broken: use them only for compatibility, never to detect malicious changes. CRC32 and
+Cksum only detect accidental corruption.
+
+Here is how to configure to use all the algorithms supported:
 
      <project>
        ...

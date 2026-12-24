@@ -82,7 +82,7 @@ abstract class AbstractChecksumMojo
      * The list of checksum algorithms used.
      *
      * <p>
-     * Default value is MD5 and SHA-1.
+     * Default value is SHA-256 (MD5 and SHA-1 before 2.0.0).
      *
      * <p>
      * Allowed values are Cksum, CRC32, ASCON-HASH256, BLAKE2B-160, BLAKE2B-256, BLAKE2B-384, BLAKE2B-512, BLAKE2S-128,
@@ -96,8 +96,8 @@ abstract class AbstractChecksumMojo
      * <p>
      * Use the following syntax:
      * <pre>&lt;algorithms&gt;
-     *   &lt;algorithm&gt;MD5&lt;/algorithm&gt;
-     *   &lt;algorithm&gt;SHA-1&lt;/algorithm&gt;
+     *   &lt;algorithm&gt;SHA-256&lt;/algorithm&gt;
+     *   &lt;algorithm&gt;SHA-512&lt;/algorithm&gt;
      * &lt;/algorithms&gt;</pre>
      *
      * @since 1.0

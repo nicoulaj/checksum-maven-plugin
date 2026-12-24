@@ -29,14 +29,10 @@ try
   helper.assertBuildLogContains( "checksum-maven-plugin" );
 
   // Check files have been created and are not empty.
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT.jar.md5" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT.jar.sha1" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.bz2.md5" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.bz2.sha1" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.gz.md5" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.gz.sha1" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.zip.md5" )
-  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.zip.sha1" )
+  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT.jar.sha256" )
+  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.bz2.sha256" )
+  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.tar.gz.sha256" )
+  helper.assertFileIsNotEmpty( "target/artifacts-checksums/attached-artifacts.artifacts.custom-output-directory-1.0-SNAPSHOT-src.zip.sha256" )
 
 }
 catch ( Exception e )

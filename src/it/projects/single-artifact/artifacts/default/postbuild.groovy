@@ -29,8 +29,7 @@ try
   helper.assertBuildLogContains( "checksum-maven-plugin" );
 
   // Check files have been created and are not empty.
-  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.default-1.0-SNAPSHOT.jar.md5" )
-  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.default-1.0-SNAPSHOT.jar.sha1" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.default-1.0-SNAPSHOT.jar.sha256" )
 
 }
 catch ( Exception e )
