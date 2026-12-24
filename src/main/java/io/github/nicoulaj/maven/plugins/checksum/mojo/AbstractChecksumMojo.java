@@ -262,8 +262,10 @@ abstract class AbstractChecksumMojo
      * Build the list of files from which digests should be generated.
      *
      * @return the list of files that should be processed.
+     * @throws ExecutionException if the list of files can not be determined.
      */
-    protected abstract List<ChecksumFile> getFilesToProcess();
+    protected abstract List<ChecksumFile> getFilesToProcess()
+        throws ExecutionException;
 
     /**
      * <p>isIndividualFiles.</p>

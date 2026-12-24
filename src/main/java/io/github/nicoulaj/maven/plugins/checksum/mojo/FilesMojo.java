@@ -16,6 +16,7 @@
  */
 package io.github.nicoulaj.maven.plugins.checksum.mojo;
 
+import io.github.nicoulaj.maven.plugins.checksum.execution.ExecutionException;
 import org.apache.maven.model.FileSet;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -174,12 +175,24 @@ public class FilesMojo
      */
     @Override
     protected List<ChecksumFile> getFilesToProcess()
+        throws ExecutionException
     {
         final List<ChecksumFile> filesToProcess = new ArrayList<>();
         for ( final FileSet fileSet : fileSets )
         {
-            final DirectoryScanner scanner = new DirectoryScanner();
             final String fileSetDirectory = (new File( fileSet.getDirectory() ) ).getPath();
+            if ( !new File( fileSetDirectory ).isDirectory() )
+            {
+                final String message = "The fileSet directory '" + fileSetDirectory + "' does not exist or is not a directory.";
+                if ( failOnError )
+                {
+                    throw new ExecutionException( message );
+                }
+                getLog().warn( message );
+                continue;
+            }
+
+            final DirectoryScanner scanner = new DirectoryScanner();
 
             scanner.setBasedir( fileSetDirectory );
             String[] includes;
@@ -208,7 +221,7 @@ public class FilesMojo
             {
                 filesToProcess.add( new ChecksumFile( (new File( fileSetDirectory ) ).getPath(), new File( fileSetDirectory, filePath ), null, null ) );
             }
-            }
+        }
 
         return filesToProcess;
     }
