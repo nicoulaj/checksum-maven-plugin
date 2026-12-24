@@ -109,6 +109,10 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.build.outputTimestamp>2026-12-24T00:00:00Z</project.build.outputTimestamp>
 
+    <!-- Integration tests run in parallel against the same local repository, which requires file locks -->
+    <invoker.parallelThreads>4</invoker.parallelThreads>
+    <invoker.mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav</invoker.mavenOpts>
+
   </properties>
 
   <dependencies>
@@ -309,6 +313,9 @@
           <pomIncludes>
             <pomInclude>**/pom.xml</pomInclude>
           </pomIncludes>
+          <pomExcludes>
+            <pomExclude>multi-module/**/module*/pom.xml</pomExclude> <!-- built by their parent, in the same directory -->
+          </pomExcludes>
           <cloneProjectsTo>${project.build.directory}/it/projects</cloneProjectsTo>
           <cloneClean>true</cloneClean>
           <reportsDirectory>${project.build.directory}/it/reports</reportsDirectory>
