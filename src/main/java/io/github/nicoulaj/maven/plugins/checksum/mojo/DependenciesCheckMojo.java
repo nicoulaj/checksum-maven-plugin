@@ -67,7 +67,8 @@ public class DependenciesCheckMojo extends AbstractMojo
   protected MavenProject project;
 
   /**
-   * The name of the summary file.
+   * The name of the summary file. Relative paths are looked up in the project directory, then in the build directory, where
+   * the <code>dependencies</code> goal writes it by default.
    */
   @Parameter(property = "csvSummaryFile", defaultValue = "dependencies-checksums.csv")
   protected String csvSummaryFile;
@@ -171,8 +172,7 @@ public class DependenciesCheckMojo extends AbstractMojo
     {
       try
       {
-        File summaryFile = FileUtils.resolveFile(new File(project.getBasedir().getAbsolutePath()),
-                                                 csvSummaryFile);
+        File summaryFile = findSummaryFile();
         // 1. read summeryFile
         Map<String, Map<String, String>> summaryFileContent = readSummaryFile(summaryFile);
 
@@ -185,6 +185,25 @@ public class DependenciesCheckMojo extends AbstractMojo
         throw new MojoFailureException(e.getMessage());
       }
     }
+  }
+
+  /**
+   * The project directory comes first: it is where a reference file under version control lives, and it must not be shadowed
+   * by a file generated during the same build, which would make the check pointless.
+   */
+  private File findSummaryFile() throws ExecutionException
+  {
+    File inProject = FileUtils.resolveFile(project.getBasedir(), csvSummaryFile);
+    if (inProject.exists())
+    {
+      return inProject;
+    }
+    File inBuildDirectory = FileUtils.resolveFile(new File(project.getBuild().getDirectory()), csvSummaryFile);
+    if (inBuildDirectory.exists())
+    {
+      return inBuildDirectory;
+    }
+    throw new ExecutionException("The summary file was not found, neither at " + inProject + " nor at " + inBuildDirectory + ".");
   }
 
   /**
@@ -203,6 +222,10 @@ public class DependenciesCheckMojo extends AbstractMojo
   {
     for ( Artifact artifact : getArtifactsToProcess() )
     {
+      if (artifact.getFile() == null)
+      {
+        throw new ExecutionException("Artifact " + artifact + " has no file, it can not be checked.");
+      }
       Map<String, String> fileHashcodes = summaryFileContent.get(artifact.getFile().getName());
       if (fileHashcodes == null)
       {
