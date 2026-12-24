@@ -42,6 +42,7 @@
       <item name="Goals" href="plugin-info.html"/>
       <item name="Usage" href="usage.html"/>
       <item name="Migrating to version 2" href="migrating-to-version-2.html"/>
+      <item name="Release notes" href="https://github.com/nicoulaj/checksum-maven-plugin/releases"/>
     </menu>
     <menu name="Examples">
       <item name="Generating project artifacts checksums" href="examples/generating-project-artifacts-checksums.html"/>
