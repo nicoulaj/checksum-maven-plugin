@@ -71,6 +71,11 @@ public final class DependenciesSummary
             }
             else if ( !line.isBlank() )
             {
+                if ( header.length < 2 )
+                {
+                    throw new ExecutionException( "The summary file " + file + " must start with a header giving the algorithms, "
+                                                      + "for example '" + HEADER_START + ",SHA-256'." );
+                }
                 digests.put( columns[0], readDigests( file, header, columns ) );
             }
         }

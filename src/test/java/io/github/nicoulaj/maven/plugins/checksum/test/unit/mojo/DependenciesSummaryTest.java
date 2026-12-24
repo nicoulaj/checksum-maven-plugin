@@ -61,6 +61,14 @@ class DependenciesSummaryTest
     }
 
     @Test
+    void rejectsMissingHeader()
+        throws Exception
+    {
+        assertRejected( "a.jar,1\n", "must start with a header" );
+        assertRejected( "#File\na.jar\n", "must start with a header" );
+    }
+
+    @Test
     void rejectsMissingDigests()
         throws Exception
     {
