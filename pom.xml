@@ -115,7 +115,7 @@
 
     <!-- Integration tests run in parallel against the same local repository, which requires file locks -->
     <invoker.parallelThreads>4</invoker.parallelThreads>
-    <invoker.mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav</invoker.mavenOpts>
+    <invoker.mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Daether.syncContext.named.factory=file-lock -Daether.syncContext.named.nameMapper=file-gav -Daether.named.file-lock.deleteLockFiles=false</invoker.mavenOpts>
 
   </properties>
 
