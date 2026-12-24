@@ -37,7 +37,7 @@ jobs:
         cache: false
 
     - name: 📚 Generate site
-      run: mvn -V -B clean verify site -DskipTests
+      run: mvn -V -B -Dstyle.color=always clean verify site -DskipTests
 
     - name: 🔧 Configure GitHub Pages
       uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

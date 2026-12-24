@@ -112,7 +112,7 @@ jobs:
 
     - name: 🏗️ Build and test
       shell: bash
-      run: mvn -V -B clean verify
+      run: mvn -V -B -Dstyle.color=always clean verify
 
     - name: 📊 Upload code coverage
       if: matrix.coverage

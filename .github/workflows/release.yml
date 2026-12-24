@@ -46,7 +46,7 @@ jobs:
         fi
 
     - name: 🏗️ Build and test
-      run: mvn -V -B clean verify
+      run: mvn -V -B -Dstyle.color=always clean verify
 
   publish:
     name: 🚀 Publish to Maven Central
@@ -75,7 +75,7 @@ jobs:
         CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
         MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
         MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
-      run: mvn -V -B -s .github/maven-settings.xml clean deploy -Prelease -DskipTests -Dgpg.signer=bc
+      run: mvn -V -B -Dstyle.color=always -s .github/maven-settings.xml clean deploy -Prelease -DskipTests -Dgpg.signer=bc
 
   notes:
     name: 📝 Finalize release notes
