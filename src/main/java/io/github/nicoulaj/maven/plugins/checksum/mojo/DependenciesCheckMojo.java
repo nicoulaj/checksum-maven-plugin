@@ -33,8 +33,9 @@ import org.codehaus.plexus.util.FileUtils;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
@@ -324,7 +325,7 @@ public class DependenciesCheckMojo extends AbstractMojo
   {
     List<String> algorithms = new ArrayList<>();
     Map<String, Map<String, String>> filesHashcodes = new HashMap<>();
-      try ( BufferedReader reader = new BufferedReader( new FileReader( outputFile ) ) )
+      try ( BufferedReader reader = Files.newBufferedReader( outputFile.toPath(), StandardCharsets.UTF_8 ) )
       {
           String line;
           while ( ( line = reader.readLine() ) != null )
