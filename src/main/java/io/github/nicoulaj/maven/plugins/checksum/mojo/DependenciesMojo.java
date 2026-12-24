@@ -20,8 +20,10 @@ import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.project.MavenProjectHelper;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
+import javax.inject.Inject;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
@@ -156,9 +158,13 @@ public class DependenciesMojo
 
     /**
      * Constructor.
+     *
+     * @param projectHelper the Maven project helper
      */
-    public DependenciesMojo() {
-        super(false, true, true);
+    @Inject
+    public DependenciesMojo( MavenProjectHelper projectHelper )
+    {
+        super(projectHelper, false, true, true);
     }
 
     /**

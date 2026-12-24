@@ -76,6 +76,7 @@
 
     <!-- Dependencies -->
     <bouncycastle.version>1.87</bouncycastle.version>
+    <javax.inject.version>1</javax.inject.version>
     <junit.version>6.1.3</junit.version>
     <maven-common-artifact-filters.version>3.4.0</maven-common-artifact-filters.version>
     <maven-plugin-tools.version>3.16.0</maven-plugin-tools.version>
@@ -141,6 +142,12 @@
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-model</artifactId>
       <version>${maven.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.inject</groupId>
+      <artifactId>javax.inject</artifactId>
+      <version>${javax.inject.version}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>

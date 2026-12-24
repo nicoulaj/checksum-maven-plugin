@@ -20,8 +20,12 @@ import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.project.MavenProjectHelper;
 import org.apache.maven.shared.artifact.filter.collection.ClassifierFilter;
 
+import javax.inject.Inject;
+import java.io.File;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -148,9 +152,13 @@ public class ArtifactsMojo
 
     /**
      * Constructor.
+     *
+     * @param projectHelper the Maven project helper
      */
-    public ArtifactsMojo() {
-        super(false, true, true);
+    @Inject
+    public ArtifactsMojo( MavenProjectHelper projectHelper )
+    {
+        super(projectHelper, false, true, true);
     }
 
     /**

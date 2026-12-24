@@ -23,6 +23,7 @@ import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProjectHelper;
 import org.codehaus.plexus.util.DirectoryScanner;
 
+import javax.inject.Inject;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -157,9 +158,13 @@ public class FilesMojo
 
     /**
      * Constructor.
+     *
+     * @param projectHelper the Maven project helper
      */
-    public FilesMojo() {
-        super(true, true, true);
+    @Inject
+    public FilesMojo( MavenProjectHelper projectHelper )
+    {
+        super(projectHelper, true, true, true);
     }
 
     /**

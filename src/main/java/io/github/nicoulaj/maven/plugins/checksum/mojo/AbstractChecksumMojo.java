@@ -26,7 +26,6 @@ import io.github.nicoulaj.maven.plugins.checksum.execution.NeverFailExecution;
 import io.github.nicoulaj.maven.plugins.checksum.execution.target.*;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoFailureException;
-import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.project.MavenProjectHelper;
@@ -50,7 +49,7 @@ abstract class AbstractChecksumMojo
     /**
      * Fail if no files no process.
      */
-    private boolean defaultFailIfNoFiles;
+    private final boolean defaultFailIfNoFiles;
 
     /**
      * Fail if no files no process.
@@ -77,8 +76,7 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.3
      */
-    @Component
-    protected MavenProjectHelper projectHelper;
+    protected final MavenProjectHelper projectHelper;
 
     /**
      * The list of checksum algorithms used.
@@ -157,11 +155,13 @@ abstract class AbstractChecksumMojo
     /**
      * Constructor.
      *
+     * @param projectHelper the Maven project helper
      * @param failIfNoFiles fail if no files to process
      * @param failIfNoAlgorithms fail if no algorithms to process
      * @param failIfNoTargets fail if no targets to process
      */
-    AbstractChecksumMojo(boolean failIfNoFiles, boolean failIfNoAlgorithms, boolean failIfNoTargets) {
+    AbstractChecksumMojo(MavenProjectHelper projectHelper, boolean failIfNoFiles, boolean failIfNoAlgorithms, boolean failIfNoTargets) {
+        this.projectHelper = projectHelper;
         this.defaultFailIfNoFiles = failIfNoFiles;
         this.failIfNoAlgorithms = failIfNoAlgorithms;
         this.failIfNoTargets = failIfNoTargets;
