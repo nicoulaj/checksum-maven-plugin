@@ -154,6 +154,14 @@ abstract class AbstractChecksumMojo
     protected String relativeSubPath = "";
 
     /**
+     * Skip the execution.
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.skip", defaultValue = "false" )
+    protected boolean skip;
+
+    /**
      * Constructor.
      *
      * @param projectHelper the Maven project helper
@@ -172,6 +180,26 @@ abstract class AbstractChecksumMojo
     @Override
     public void execute()
         throws MojoFailureException
+    {
+        if ( skip )
+        {
+            getLog().info( "Skipping execution because property checksum.skip is set." );
+            return;
+        }
+
+        try
+        {
+            run();
+        }
+        catch ( ExecutionException e )
+        {
+            getLog().error( e.getMessage() );
+            throw new MojoFailureException( e.getMessage(), e );
+        }
+    }
+
+    private void run()
+        throws ExecutionException
     {
         // Prepare an execution.
         Execution execution = ( failOnError ) ? new FailOnErrorExecution() : new NeverFailExecution( getLog() );
@@ -220,15 +248,7 @@ abstract class AbstractChecksumMojo
         }
 
         // Run the execution.
-        try
-        {
-            execution.run();
-        }
-        catch ( ExecutionException e )
-        {
-            getLog().error( e.getMessage() );
-            throw new MojoFailureException( e.getMessage() );
-        }
+        execution.run();
     }
 
     private Iterable<? extends ArtifactListener> createArtifactListeners() {

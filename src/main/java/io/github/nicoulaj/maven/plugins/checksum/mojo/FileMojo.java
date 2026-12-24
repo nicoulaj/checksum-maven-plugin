@@ -60,11 +60,25 @@ public class FileMojo
     @Parameter( property = "file", required = true )
     protected String file;
 
+    /**
+     * Skip the execution.
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.skip", defaultValue = "false" )
+    protected boolean skip;
+
     /** {@inheritDoc} */
     @Override
     public void execute()
         throws MojoFailureException
     {
+        if ( skip )
+        {
+            getLog().info( "Skipping execution because property checksum.skip is set." );
+            return;
+        }
+
         // Prepare an execution.
         Execution execution = new FailOnErrorExecution();
         execution.setAlgorithms( Arrays.asList( Constants.SUPPORTED_ALGORITHMS ) );
