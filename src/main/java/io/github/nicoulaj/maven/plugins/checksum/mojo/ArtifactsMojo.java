@@ -179,6 +179,24 @@ public class ArtifactsMojo
     protected String excludeClassifiers;
 
     /**
+     * Comma-separated list of extensions. If set, checksums are generated only for the secondary project artifacts having
+     * any of the given extensions. <code>asc</code> matches both <code>asc</code> and <code>jar.asc</code>.
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.includeExtensions" )
+    protected String includeExtensions;
+
+    /**
+     * Comma-separated list of extensions. Checksums are not generated for the secondary project artifacts having any of the
+     * given extensions. Takes precedence over {@link #includeExtensions}.
+     *
+     * @since 2.0.0
+     */
+    @Parameter( property = "checksum.excludeExtensions" )
+    protected String excludeExtensions;
+
+    /**
      * Constructor.
      *
      * @param projectHelper the Maven project helper
@@ -216,7 +234,7 @@ public class ArtifactsMojo
             filteredArtifacts = classifierFilter.filter( filteredArtifacts );
             for ( Artifact artifact : filteredArtifacts )
             {
-                if ( hasValidFile( artifact ) )
+                if ( hasValidFile( artifact ) && hasIncludedExtension( artifact ) )
                 {
                     files.add( toChecksumFile( artifact, artifact.getClassifier() ) );
                 }
@@ -235,6 +253,26 @@ public class ArtifactsMojo
                 + ( classifier == null || classifier.isEmpty() ? "" : "-" + classifier ) + "." + extension;
         }
         return new ChecksumFile( "", artifact.getFile(), extension, classifier, publishedName );
+    }
+
+    private boolean hasIncludedExtension( Artifact artifact )
+    {
+        String extension = artifact.getArtifactHandler().getExtension();
+        return ( isBlank( includeExtensions ) || matches( extension, includeExtensions ) )
+            && ( isBlank( excludeExtensions ) || !matches( extension, excludeExtensions ) );
+    }
+
+    private static boolean isBlank( String value )
+    {
+        return value == null || value.isBlank();
+    }
+
+    private static boolean matches( String extension, String patterns )
+    {
+        return Arrays.stream( patterns.split( "," ) )
+            .map( String::trim )
+            .filter( pattern -> !pattern.isEmpty() )
+            .anyMatch( pattern -> extension.equals( pattern ) || extension.endsWith( "." + pattern ) );
     }
 
     /**
