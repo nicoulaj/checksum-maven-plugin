@@ -41,10 +41,19 @@ algorithms. Here is how to configure to use all the algorithms supported:
                <algorithms>
                  <algorithm>Cksum</algorithm>
                  <algorithm>CRC32</algorithm>
+                 <algorithm>ASCON-HASH256</algorithm>
                  <algorithm>BLAKE2B-160</algorithm>
                  <algorithm>BLAKE2B-256</algorithm>
                  <algorithm>BLAKE2B-384</algorithm>
                  <algorithm>BLAKE2B-512</algorithm>
+                 <algorithm>BLAKE2S-128</algorithm>
+                 <algorithm>BLAKE2S-160</algorithm>
+                 <algorithm>BLAKE2S-224</algorithm>
+                 <algorithm>BLAKE2S-256</algorithm>
+                 <algorithm>BLAKE3-256</algorithm>
+                 <algorithm>DSTU7564-256</algorithm>
+                 <algorithm>DSTU7564-384</algorithm>
+                 <algorithm>DSTU7564-512</algorithm>
                  <algorithm>GOST3411</algorithm>
                  <algorithm>GOST3411-2012-256</algorithm>
                  <algorithm>GOST3411-2012-512</algorithm>
@@ -72,6 +81,8 @@ algorithms. Here is how to configure to use all the algorithms supported:
                  <algorithm>SHA-512</algorithm>
                  <algorithm>SHA-512/224</algorithm>
                  <algorithm>SHA-512/256</algorithm>
+                 <algorithm>SHAKE128-256</algorithm>
+                 <algorithm>SHAKE256-512</algorithm>
                  <algorithm>SKEIN-1024-1024</algorithm>
                  <algorithm>SKEIN-1024-384</algorithm>
                  <algorithm>SKEIN-1024-512</algorithm>

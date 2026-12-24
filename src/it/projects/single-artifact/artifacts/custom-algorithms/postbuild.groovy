@@ -78,6 +78,17 @@ try
   helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.sm3" )
   helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.tiger" )
   helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.whirlpool" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.asconhash256" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.blake2s128" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.blake2s160" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.blake2s224" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.blake2s256" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.blake3256" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.dstu7564256" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.dstu7564384" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.dstu7564512" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.shake128256" )
+  helper.assertFileIsNotEmpty( "target/single-artifact.artifacts.custom-algorithms-1.0-SNAPSHOT.jar.shake256512" )
 
 }
 catch ( Exception e )

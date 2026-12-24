@@ -102,6 +102,17 @@
             <algorithm>SM3</algorithm>
             <algorithm>TIGER</algorithm>
             <algorithm>WHIRLPOOL</algorithm>
+            <algorithm>ASCON-HASH256</algorithm>
+            <algorithm>BLAKE2S-128</algorithm>
+            <algorithm>BLAKE2S-160</algorithm>
+            <algorithm>BLAKE2S-224</algorithm>
+            <algorithm>BLAKE2S-256</algorithm>
+            <algorithm>BLAKE3-256</algorithm>
+            <algorithm>DSTU7564-256</algorithm>
+            <algorithm>DSTU7564-384</algorithm>
+            <algorithm>DSTU7564-512</algorithm>
+            <algorithm>SHAKE128-256</algorithm>
+            <algorithm>SHAKE256-512</algorithm>
           </algorithms>
         </configuration>
       </plugin>
