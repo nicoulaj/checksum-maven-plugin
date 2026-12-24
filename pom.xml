@@ -75,7 +75,7 @@
     <maven.version>3.9.0</maven.version>
 
     <!-- Dependencies -->
-    <bouncycastle.version>1.70</bouncycastle.version>
+    <bouncycastle.version>1.87</bouncycastle.version>
     <junit.version>6.1.3</junit.version>
     <maven-common-artifact-filters.version>3.2.0</maven-common-artifact-filters.version>
     <maven-plugin-tools.version>3.16.0</maven-plugin-tools.version>
@@ -151,7 +151,7 @@
 
     <dependency>
       <groupId>org.bouncycastle</groupId>
-      <artifactId>bcprov-jdk15on</artifactId>
+      <artifactId>bcprov-jdk18on</artifactId>
       <version>${bouncycastle.version}</version>
     </dependency>
     <dependency>
