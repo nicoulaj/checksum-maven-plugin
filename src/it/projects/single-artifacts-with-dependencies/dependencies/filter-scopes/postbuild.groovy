@@ -33,7 +33,7 @@ try
 
   // Check there is a line for each dependency that matches the included scope(s).
   helper.assertFileContains( "target/dependencies-checksums.csv", "maven-plugin-api" )
-  helper.assertFileContains( "target/dependencies-checksums.csv", "plexus-utils" )
+  helper.assertFileContains( "target/dependencies-checksums.csv", "plexus-classworlds" )
 
   // Check the other ones are excluded.
   helper.assertFileDoesNotContain( "target/dependencies-checksums.csv", "maven-project" )

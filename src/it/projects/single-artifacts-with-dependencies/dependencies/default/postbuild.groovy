@@ -41,7 +41,7 @@ try
   // Check there is a line for each dependency.
   helper.assertFileContains( "target/dependencies-checksums.csv", "maven-plugin-api-2.2.0.jar" )
   helper.assertFileContains( "target/dependencies-checksums.csv", "maven-project-2.2.0.jar" )
-  helper.assertFileContains( "target/dependencies-checksums.csv", "plexus-utils-1.1.jar" )
+  helper.assertFileContains( "target/dependencies-checksums.csv", "plexus-classworlds-2.9.0.jar" )
   helper.assertFileContains( "target/dependencies-checksums.csv", "junit-4.13.1.jar" )
 
   // Transitive dependencies are included by default.

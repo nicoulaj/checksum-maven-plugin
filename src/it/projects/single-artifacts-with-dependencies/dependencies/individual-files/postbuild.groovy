@@ -36,7 +36,7 @@ try
     String extension = DigesterFactory.getInstance().getFileDigester( algorithm ).getFileExtension()
     helper.assertFileIsNotEmpty( "target/maven-plugin-api-2.2.0.jar" + extension );
     helper.assertFileIsNotEmpty( "target/maven-project-2.2.0.jar" + extension );
-    helper.assertFileIsNotEmpty( "target/plexus-utils-1.1.jar" + extension );
+    helper.assertFileIsNotEmpty( "target/plexus-classworlds-2.9.0.jar" + extension );
     helper.assertFileIsNotEmpty( "target/junit-4.13.1.jar" + extension );
   }
 
