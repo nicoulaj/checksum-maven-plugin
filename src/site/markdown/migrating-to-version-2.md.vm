@@ -49,6 +49,13 @@ The default algorithm is SHA-256 instead of MD5 and SHA-1. To keep the previous 
       <algorithm>SHA-1</algorithm>
     </algorithms>
 
+The `dependencies` and `check` goals include transitive dependencies, in all scopes. If you use `check`, generate the summary file again, or
+restore the previous behavior:
+
+    <transitive>false</transitive>
+
+The matching property is now `checksum.transitive` instead of `transitive`.
+
 Other changes:
 
 * `appendFilename` is deprecated, use `<outputFormat>gnu</outputFormat>`. The file now ends with a line feed, and refers to

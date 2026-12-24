@@ -76,6 +76,9 @@
             </goals>
           </execution>
         </executions>
+        <configuration>
+          <transitive>false</transitive>
+        </configuration>
       </plugin>
     </plugins>
   </build>

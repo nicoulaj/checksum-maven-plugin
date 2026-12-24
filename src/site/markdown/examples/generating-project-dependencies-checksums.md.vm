@@ -45,6 +45,16 @@ This configuration will generate checksum digest summary file for the project de
     </project>
 
 
+Transitive dependencies
+-----------------------
+
+Transitive dependencies are included. To consider only direct dependencies:
+
+    <configuration>
+      <transitive>false</transitive>
+    </configuration>
+
+
 Filtering by scopes and types
 -----------------------------
 

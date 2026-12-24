@@ -39,7 +39,7 @@ import java.util.Set;
     defaultPhase = LifecyclePhase.VERIFY,
     requiresProject = true,
     inheritByDefault = false,
-    requiresDependencyResolution = ResolutionScope.RUNTIME,
+    requiresDependencyResolution = ResolutionScope.TEST,
     threadSafe = true )
 public class DependenciesMojo
     extends AbstractChecksumMojo
@@ -149,11 +149,11 @@ public class DependenciesMojo
     protected List<String> types;
 
     /**
-     * Transitive dependencies or only direct dependencies.
+     * Whether to include transitive dependencies, or only direct dependencies. Defaults to true since 2.0.0.
      *
      * @since 1.0
      */
-    @Parameter( property = "transitive", defaultValue = "false" )
+    @Parameter( property = "checksum.transitive", defaultValue = "true" )
     protected boolean transitive;
 
     /**

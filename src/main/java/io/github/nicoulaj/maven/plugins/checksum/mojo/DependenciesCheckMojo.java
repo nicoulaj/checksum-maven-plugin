@@ -51,7 +51,7 @@ import java.util.*;
    defaultPhase = LifecyclePhase.VERIFY,
    requiresProject = true,
    inheritByDefault = false,
-   requiresDependencyResolution = ResolutionScope.RUNTIME,
+   requiresDependencyResolution = ResolutionScope.TEST,
    threadSafe = true)
 public class DependenciesCheckMojo extends AbstractMojo
 {
@@ -108,9 +108,9 @@ public class DependenciesCheckMojo extends AbstractMojo
   protected List<String> types;
 
   /**
-   * Transitive dependencies or direct dependencies only.
+   * Whether to include transitive dependencies, or only direct dependencies. Defaults to true since 2.0.0.
    */
-  @Parameter(property = "transitive", defaultValue = "false")
+  @Parameter(property = "checksum.transitive", defaultValue = "true")
   protected boolean transitive;
 
   /**

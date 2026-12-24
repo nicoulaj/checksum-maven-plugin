@@ -44,6 +44,9 @@ try
   helper.assertFileContains( "target/dependencies-checksums.csv", "plexus-utils-1.1.jar" )
   helper.assertFileContains( "target/dependencies-checksums.csv", "junit-4.13.1.jar" )
 
+  // Transitive dependencies are included by default.
+  helper.assertFileContains( "target/dependencies-checksums.csv", "hamcrest-core-1.3.jar" )
+
 }
 catch ( Exception e )
 {
