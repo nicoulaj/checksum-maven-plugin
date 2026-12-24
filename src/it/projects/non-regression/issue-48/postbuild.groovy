@@ -34,17 +34,10 @@ try
   helper.assertFileIsNotEmpty( "target/issue-48-1.0-SNAPSHOT.jar.sha256" )
 
   // Check files have been installed.
-  helper.assertFileIsNotEmptyInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT/issue-48-1.0-SNAPSHOT.jar.md5" )
-  helper.assertFileIsNotEmptyInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT/issue-48-1.0-SNAPSHOT.jar.sha1" )
   helper.assertFileIsNotEmptyInLocalRepo( "io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT/issue-48-1.0-SNAPSHOT.jar.sha256" )
 
   // Check files have been deployed.
-  helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.md5" )
-  helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.md5.md5" )
-  helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.sha1" )
-  helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.sha1.md5" )
   helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.sha256" )
-  helper.assertFileExists( "target/deploy-repository/io/github/nicoulaj/maven/plugins/checksum/test/projects/issue-48/1.0-SNAPSHOT", "issue-48-1.0-*.sha256.md5" )
 
 }
 catch ( Exception e )

@@ -63,7 +63,7 @@ public class DependenciesCheckMojo extends AbstractMojo
   /**
    * The Maven project.
    */
-  @Parameter(property = "project", required = true, readonly = true)
+  @Parameter(defaultValue = "${project}", required = true, readonly = true)
   protected MavenProject project;
 
   /**

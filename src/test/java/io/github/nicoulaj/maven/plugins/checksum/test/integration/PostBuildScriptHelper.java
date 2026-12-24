@@ -254,6 +254,15 @@ public class PostBuildScriptHelper
     public void assertBuildLogDoesNotContain( String search )
         throws Exception
     {
-        assertFileDoesNotContain( BUILD_LOG_FILE, search );
+        for ( String line : getBuildLog().split( "\\R" ) )
+        {
+            // Ignore warnings about the test projects themselves: state of the shared local repository (Maven 3.10+),
+            // and use of the default versions of Maven core plugins (Maven 4).
+            if ( line.contains( search ) && !line.contains( "a not-found cached by a previous session" )
+                && !line.contains( "Version not locked for default bindings plugins" ) )
+            {
+                throw new Exception( BUILD_LOG_FILE + " contains '" + search + "': " + line );
+            }
+        }
     }
 }

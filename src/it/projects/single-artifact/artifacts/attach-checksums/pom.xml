@@ -35,16 +35,15 @@
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.7.0</version>
+        <version>@maven-compiler-plugin.version@</version>
         <configuration>
-          <source>1.7</source>
-          <target>1.7</target>
+          <release>@java.level@</release>
         </configuration>
       </plugin>
       <!-- type = java-source (https://github.com/apache/maven-source-plugin/blob/b677bb8bd173c621ec3c28842aa296f8c149f059/src/main/java/org/apache/maven/plugins/source/AbstractSourceJarMojo.java#L519) -->
       <plugin>
         <artifactId>maven-source-plugin</artifactId>
-        <version>3.2.0</version>
+        <version>@maven-source-plugin.version@</version>
         <executions>
           <execution>
             <id>attach-sources</id>

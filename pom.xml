@@ -17,193 +17,245 @@
     limitations under the License.
 
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
-  <parent>
-    <groupId>net.nicoulaj</groupId>
-    <artifactId>parent</artifactId>
-    <version>62</version>
-  </parent>
 
   <groupId>io.github.nicoulaj</groupId>
   <artifactId>checksum-maven-plugin</artifactId>
-  <version>1.12-SNAPSHOT</version>
+  <version>2.0.0-SNAPSHOT</version>
   <packaging>maven-plugin</packaging>
 
   <name>checksum-maven-plugin</name>
-  <description>Compute project artifacts/dependencies/files checksum digests and output them to individual or summary files.
-  </description>
-  <url>https://checksum-maven-plugin.nicoulaj.net</url>
+  <description>Compute project artifacts/dependencies/files checksum digests and output them to individual or summary files.</description>
+  <url>https://nicoulaj.github.io/checksum-maven-plugin</url>
   <inceptionYear>2010</inceptionYear>
 
   <licenses>
     <license>
-      <name>The Apache Software License, Version 2.0</name>
-      <url>http://www.apache.org/licenses/LICENSE-2.0.html</url>
-    </license>
-    <license>
-      <name>The Legion of the Bouncy Castle license</name>
-      <url>http://www.bouncycastle.org/license.html</url>
-      <comments>The Legion of the Bouncy Castle is a cryptography library used by checksum-maven-plugin.</comments>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
     </license>
   </licenses>
 
-  <scm>
-    <url>https://github.com/nicoulaj/checksum-maven-plugin</url>
-    <connection>scm:git:git@github.com:nicoulaj/checksum-maven-plugin.git</connection>
-    <developerConnection>scm:git:git@github.com:nicoulaj/checksum-maven-plugin.git</developerConnection>
-    <tag>HEAD</tag>
-  </scm>
-
-  <issueManagement>
-    <system>Github</system>
-    <url>https://github.com/nicoulaj/checksum-maven-plugin/issues</url>
-  </issueManagement>
-
-  <ciManagement>
-    <system>Github</system>
-    <url>https://github.com/nicoulaj/checksum-maven-plugin/actions</url>
-  </ciManagement>
-
-  <distributionManagement>
-    <site>
-      <id>github</id>
-      <url>gitsite:git@github.com/nicoulaj/checksum-maven-plugin.git</url>
-    </site>
-  </distributionManagement>
-
-  <properties>
-
-    <!-- Versions -->
-    <java.level>1.8</java.level>
-    <maven.version>3.1.1</maven.version>
-    <bouncycastle.version>1.70</bouncycastle.version>
-    <aether.version>0.9.0.M2</aether.version> <!-- locked to version provided by minimum supported maven version -->
-    <sisu.version>0.3.5</sisu.version>
-    <maven-common-artifact-filters.version>3.2.0</maven-common-artifact-filters.version>
-    <maven-shared-utils.version>3.3.4</maven-shared-utils.version>
-
-    <!-- Build settings -->
-    <debug>false</debug>
-    <invoker.settings-file>${project.basedir}/src/it/settings.xml</invoker.settings-file>
-    <project.build.outputTimestamp>2021-07-05T19:41:16Z</project.build.outputTimestamp>
-
-  </properties>
+  <developers>
+    <developer>
+      <id>nicoulaj</id>
+      <name>Julien Nicoulaud</name>
+      <email>julien.nicoulaud@gmail.com</email>
+      <url>https://github.com/nicoulaj</url>
+    </developer>
+  </developers>
 
   <prerequisites>
     <maven>${maven.version}</maven>
   </prerequisites>
 
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>org.apache.maven</groupId>
-        <artifactId>maven-core</artifactId>
-        <version>${maven.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.maven</groupId>
-        <artifactId>maven-model</artifactId>
-        <version>${maven.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.maven</groupId>
-        <artifactId>maven-plugin-api</artifactId>
-        <version>${maven.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.maven</groupId>
-        <artifactId>maven-artifact</artifactId>
-        <version>${maven.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.sisu</groupId>
-        <artifactId>org.eclipse.sisu.plexus</artifactId>
-        <version>${sisu.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.aether</groupId>
-        <artifactId>aether-api</artifactId>
-        <version>${aether.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.aether</groupId>
-        <artifactId>aether-util</artifactId>
-        <version>${aether.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.maven.plugin-tools</groupId>
-        <artifactId>maven-plugin-annotations</artifactId>
-        <version>${maven-plugin-plugin.version}</version>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.bouncycastle</groupId>
-        <artifactId>bcprov-jdk15on</artifactId>
-        <version>${bouncycastle.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.maven.shared</groupId>
-        <artifactId>maven-common-artifact-filters</artifactId>
-        <version>${maven-common-artifact-filters.version}</version>
-      </dependency>
-      <!-- transitive dependency of maven-common-artifact-filters, use newer version due to https://issues.apache.org/jira/browse/MSHARED-297 -->
-      <dependency>
-        <groupId>org.apache.maven.shared</groupId>
-        <artifactId>maven-shared-utils</artifactId>
-        <version>${maven-shared-utils.version}</version>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
+  <scm>
+    <url>https://github.com/nicoulaj/checksum-maven-plugin</url>
+    <connection>scm:git:https://github.com/nicoulaj/checksum-maven-plugin.git</connection>
+    <developerConnection>scm:git:git@github.com:nicoulaj/checksum-maven-plugin.git</developerConnection>
+    <tag>HEAD</tag>
+  </scm>
+
+  <issueManagement>
+    <system>GitHub</system>
+    <url>https://github.com/nicoulaj/checksum-maven-plugin/issues</url>
+  </issueManagement>
+
+  <ciManagement>
+    <system>GitHub</system>
+    <url>https://github.com/nicoulaj/checksum-maven-plugin/actions</url>
+  </ciManagement>
+
+  <properties>
+
+    <!-- Minimum versions supported by the plugin -->
+    <java.level>17</java.level>
+    <maven.version>3.9.0</maven.version>
+
+    <!-- Dependencies -->
+    <bouncycastle.version>1.70</bouncycastle.version>
+    <junit.version>4.13.2</junit.version>
+    <maven-common-artifact-filters.version>3.2.0</maven-common-artifact-filters.version>
+    <maven-plugin-tools.version>3.16.0</maven-plugin-tools.version>
+    <maven-shared-utils.version>3.3.4</maven-shared-utils.version>
+
+    <!-- Plugins -->
+    <doxia-module-markdown.version>2.2.0</doxia-module-markdown.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+    <license-maven-plugin.version>5.1.2</license-maven-plugin.version>
+    <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
+    <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+    <maven-fluido-skin.version>2.1.0</maven-fluido-skin.version>
+    <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+    <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
+    <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+    <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+    <maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
+    <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
+    <maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
+    <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+    <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+
+    <!-- Build settings -->
+    <debug>false</debug>
+    <maven.compiler.release>${java.level}</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.outputTimestamp>2026-12-24T00:00:00Z</project.build.outputTimestamp>
+
+  </properties>
 
   <dependencies>
+
+    <!-- Provided by Maven at runtime -->
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-plugin-api</artifactId>
+      <version>${maven.version}</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-core</artifactId>
+      <version>${maven.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-artifact</artifactId>
+      <version>${maven.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-model</artifactId>
+      <version>${maven.version}</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.plugin-tools</groupId>
       <artifactId>maven-plugin-annotations</artifactId>
+      <version>${maven-plugin-tools.version}</version>
+      <scope>provided</scope>
     </dependency>
+
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcprov-jdk15on</artifactId>
+      <version>${bouncycastle.version}</version>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.shared</groupId>
       <artifactId>maven-common-artifact-filters</artifactId>
+      <version>${maven-common-artifact-filters.version}</version>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.shared</groupId>
       <artifactId>maven-shared-utils</artifactId>
+      <version>${maven-shared-utils.version}</version>
     </dependency>
+
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
       <scope>test</scope>
     </dependency>
+
   </dependencies>
 
   <build>
 
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>${maven-clean-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>${maven-resources-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>${maven-compiler-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>${maven-jar-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>${maven-install-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>${maven-deploy-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-plugin-plugin</artifactId>
+          <version>${maven-plugin-tools.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>${maven-javadoc-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>${maven-site-plugin.version}</version>
+          <dependencies>
+            <dependency>
+              <groupId>org.apache.maven.doxia</groupId>
+              <artifactId>doxia-module-markdown</artifactId>
+              <version>${doxia-module-markdown.version}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+        <plugin>
+          <groupId>com.mycila</groupId>
+          <artifactId>license-maven-plugin</artifactId>
+          <version>${license-maven-plugin.version}</version>
+          <configuration>
+            <licenseSets>
+              <licenseSet>
+                <header>${project.basedir}/etc/license/header.txt</header>
+                <properties>
+                  <year>2026</year>
+                </properties>
+                <includes>
+                  <include>src/**/*.java</include>
+                  <include>src/**/*.groovy</include>
+                  <include>src/**/*.properties</include>
+                  <include>src/**/*.xml</include>
+                  <include>pom.xml</include>
+                </includes>
+              </licenseSet>
+            </licenseSets>
+            <mapping>
+              <java>SLASHSTAR_STYLE</java>
+            </mapping>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
     <plugins>
       <plugin>
         <artifactId>maven-enforcer-plugin</artifactId>
+        <version>${maven-enforcer-plugin.version}</version>
         <executions>
           <execution>
-            <id>enforce-maven-version</id>
+            <id>enforce-build-environment</id>
             <goals>
               <goal>enforce</goal>
             </goals>
@@ -211,39 +263,40 @@
               <rules>
                 <requireMavenVersion>
                   <version>[${maven.version},)</version>
-                  <message>Maven v${maven.version}+ is required to build this project, please update.</message>
                 </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>[${java.level},)</version>
+                </requireJavaVersion>
               </rules>
             </configuration>
           </execution>
         </executions>
       </plugin>
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>animal-sniffer-maven-plugin</artifactId>
+        <artifactId>maven-plugin-plugin</artifactId>
+        <configuration>
+          <goalPrefix>checksum</goalPrefix>
+          <helpPackageName>io.github.nicoulaj.maven.plugins.checksum.mojo</helpPackageName>
+        </configuration>
         <executions>
           <execution>
+            <id>generated-helpmojo</id>
             <goals>
-              <goal>check</goal>
+              <goal>helpmojo</goal>
             </goals>
-            <configuration>
-              <signature>
-                <groupId>org.codehaus.mojo.signature</groupId>
-                <artifactId>java18</artifactId>
-                <version>1.0</version>
-              </signature>
-            </configuration>
           </execution>
         </executions>
       </plugin>
       <plugin>
         <artifactId>maven-invoker-plugin</artifactId>
+        <version>${maven-invoker-plugin.version}</version>
         <executions>
           <execution>
             <id>run-integration-tests</id>
             <goals>
               <goal>install</goal>
-              <goal>run</goal>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
             </goals>
           </execution>
         </executions>
@@ -251,7 +304,7 @@
           <localRepositoryPath>${project.build.directory}/it/local-repository</localRepositoryPath>
           <showErrors>${debug}</showErrors>
           <debug>${debug}</debug>
-          <settingsFile>${invoker.settings-file}</settingsFile>
+          <settingsFile>${project.basedir}/src/it/settings.xml</settingsFile>
           <projectsDirectory>${project.basedir}/src/it/projects</projectsDirectory>
           <pomIncludes>
             <pomInclude>**/pom.xml</pomInclude>
@@ -264,51 +317,12 @@
             <goal>clean</goal>
             <goal>install</goal>
           </goals>
-          <streamLogs>true</streamLogs>
-        </configuration>
-      </plugin>
-      <plugin>
-        <artifactId>maven-plugin-plugin</artifactId>
-        <configuration>
-          <skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
-        </configuration>
-        <executions>
-          <execution>
-            <id>mojo-descriptor</id>
-            <goals>
-              <goal>descriptor</goal>
-            </goals>
-          </execution>
-          <execution>
-            <id>generated-helpmojo</id>
-            <goals>
-              <goal>helpmojo</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <configuration>
-          <source>${java.level}</source>
-          <target>${java.level}</target>
-        </configuration>
-      </plugin>
-      <plugin>
-        <artifactId>maven-javadoc-plugin</artifactId>
-        <configuration>
-          <encoding>${encoding}</encoding>
-          <tagletArtifacts>
-            <tagletArtifact>
-              <groupId>org.apache.maven.plugin-tools</groupId>
-              <artifactId>maven-plugin-tools-javadoc</artifactId>
-            </tagletArtifact>
-          </tagletArtifacts>
         </configuration>
       </plugin>
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
+        <version>${jacoco-maven-plugin.version}</version>
         <configuration>
           <excludes>
             <exclude>**/HelpMojo.class</exclude>
@@ -328,6 +342,9 @@
             </goals>
             <configuration>
               <propertyName>invoker.mavenOpts</propertyName>
+              <includes>
+                <include>io/github/nicoulaj/**</include>
+              </includes>
             </configuration>
           </execution>
           <execution>
@@ -394,31 +411,67 @@
   <reporting>
     <plugins>
       <plugin>
-        <artifactId>maven-plugin-plugin</artifactId>
+        <artifactId>maven-project-info-reports-plugin</artifactId>
+        <version>${maven-project-info-reports-plugin.version}</version>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>dependencies</report>
+              <report>dependency-info</report>
+              <report>issue-management</report>
+              <report>licenses</report>
+              <report>scm</report>
+              <report>team</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+      <plugin>
+        <artifactId>maven-plugin-report-plugin</artifactId>
+        <version>${maven-plugin-tools.version}</version>
       </plugin>
       <plugin>
         <artifactId>maven-javadoc-plugin</artifactId>
-        <configuration>
-          <encoding>${encoding}</encoding>
-          <tagletArtifacts>
-            <tagletArtifact>
-              <groupId>org.apache.maven.plugin-tools</groupId>
-              <artifactId>maven-plugin-tools-javadoc</artifactId>
-            </tagletArtifact>
-          </tagletArtifacts>
-        </configuration>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>javadoc</report>
+            </reports>
+          </reportSet>
+        </reportSets>
       </plugin>
       <plugin>
-        <artifactId>maven-invoker-plugin</artifactId>
-        <configuration>
-          <reportsDirectory>${project.build.directory}/it/reports</reportsDirectory>
-        </configuration>
+        <artifactId>maven-jxr-plugin</artifactId>
+        <version>${maven-jxr-plugin.version}</version>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>jxr</report>
+            </reports>
+          </reportSet>
+        </reportSets>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-report-plugin</artifactId>
+        <version>${maven-surefire-plugin.version}</version>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>report-only</report>
+            </reports>
+          </reportSet>
+        </reportSets>
       </plugin>
       <plugin>
         <artifactId>maven-pmd-plugin</artifactId>
-        <configuration>
-          <targetJdk>${java.level}</targetJdk>
-        </configuration>
+        <version>${maven-pmd-plugin.version}</version>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>pmd</report>
+            </reports>
+          </reportSet>
+        </reportSets>
       </plugin>
     </plugins>
   </reporting>

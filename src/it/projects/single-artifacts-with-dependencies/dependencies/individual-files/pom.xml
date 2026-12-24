@@ -60,10 +60,9 @@
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.7.0</version>
+        <version>@maven-compiler-plugin.version@</version>
         <configuration>
-          <source>1.7</source>
-          <target>1.7</target>
+          <release>@java.level@</release>
         </configuration>
       </plugin>
       <plugin>

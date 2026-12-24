@@ -68,7 +68,7 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.0
      */
-    @Parameter( property = "project", required = true, readonly = true )
+    @Parameter( defaultValue = "${project}", required = true, readonly = true )
     protected MavenProject project;
 
     /**
