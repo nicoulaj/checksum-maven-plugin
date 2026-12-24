@@ -14,30 +14,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package io.github.nicoulaj.maven.plugins.checksum.execution.target;
-
 
 import io.github.nicoulaj.maven.plugins.checksum.artifacts.ArtifactListener;
 import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
-import org.apache.maven.shared.utils.StringUtils;
-import org.apache.maven.shared.utils.xml.PrettyPrintXMLWriter;
+import org.codehaus.plexus.util.xml.PrettyPrintXMLWriter;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashMap;
+import java.io.File;
+import java.io.StringWriter;
+import java.util.List;
 import java.util.Map;
 
 /**
- * An {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.ExecutionTarget} that writes digests to an XML file.
+ * An {@link ExecutionTarget} that writes digests to an XML file.
  *
  * @author <a href="mailto:julien.nicoulaud@gmail.com">Julien Nicoulaud</a>
  * @since 1.0
  */
 public class XmlSummaryFileTarget
-    implements ExecutionTarget
+    extends AbstractSummaryFileTarget
 {
     /**
      * The number of spaces used to indent the output file.
@@ -45,139 +40,38 @@ public class XmlSummaryFileTarget
     public static final int XML_INDENTATION_SIZE = 2;
 
     /**
-     * Encoding to use for generated files.
-     */
-    protected final String encoding;
-
-    /**
-     * The association file =&gt; (algorithm,hashcode).
-     */
-    protected Map<ChecksumFile, Map<String, String>> filesHashcodes;
-
-    /**
-     * The target file where the summary is written.
-     */
-    protected final File summaryFile;
-
-    /**
-     * List of listeners which are notified every time a XML file is created.
+     * Constructor.
      *
-     * @since 1.3
+     * @param summaryFile       the file to which the summary should be written.
+     * @param encoding          the encoding to use for generated files.
+     * @param artifactListeners listeners which are notified when the summary file is created.
      */
-    protected final Iterable<? extends ArtifactListener> artifactListeners;
-
-    /**
-     * Build a new instance of {@link io.github.nicoulaj.maven.plugins.checksum.execution.target.XmlSummaryFileTarget}.
-     *
-     * @param summaryFile the file to which the summary should be written.
-     * @param encoding    the encoding to use for generated files.
-     * @param artifactListeners listeners which are notified every time a CSV file is created
-     */
-    public XmlSummaryFileTarget(File summaryFile, String encoding, Iterable<? extends ArtifactListener> artifactListeners)
+    public XmlSummaryFileTarget( File summaryFile, String encoding, Iterable<? extends ArtifactListener> artifactListeners )
     {
-        this.summaryFile = summaryFile;
-        this.encoding = encoding;
-        this.artifactListeners = artifactListeners;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public void init()
-    {
-        filesHashcodes = new HashMap<>();
+        super( summaryFile, encoding, "xml", artifactListeners );
     }
 
     /** {@inheritDoc} */
-    public void write( String digest, ChecksumFile file, String algorithm )
+    @Override
+    protected String format( List<ChecksumFile> files, String subPath )
     {
-        // Initialize an entry for the file if needed.
-        if ( !filesHashcodes.containsKey( file ) )
+        StringWriter output = new StringWriter();
+        PrettyPrintXMLWriter xmlWriter = new PrettyPrintXMLWriter( output, " ".repeat( XML_INDENTATION_SIZE ) );
+        xmlWriter.startElement( "files" );
+        for ( ChecksumFile file : files )
         {
-            filesHashcodes.put( file, new HashMap<String, String>() );
-        }
-
-        // Store the algorithm => hashcode mapping for this file.
-        Map<String, String> fileHashcodes = filesHashcodes.get( file );
-        fileHashcodes.put( algorithm, digest );
-    }
-
-    /** {@inheritDoc} */
-    public void close(final String subPath)
-        throws ExecutionTargetCloseException
-    {
-        // Make sure the parent directory exists.
-        try
-        {
-            Files.createDirectories( summaryFile.getParentFile().toPath() );
-        }
-        catch ( IOException e )
-        {
-            throw new ExecutionTargetCloseException( "Could not create summary file parent directory", e );
-        }
-
-        // Open the target file.
-        Writer outputStream;
-        try
-        {
-            outputStream = new OutputStreamWriter( new FileOutputStream( summaryFile ), encoding );
-        }
-        catch ( FileNotFoundException | UnsupportedEncodingException e )
-        {
-            throw new ExecutionTargetCloseException( "Failed writing to output summary file", e );
-        }
-
-        // Write in sorted order (per globing argument)
-        @SuppressWarnings("unchecked")
-        Map.Entry<ChecksumFile, Map<String, String>>[] entries = filesHashcodes.entrySet().toArray((Map.Entry<ChecksumFile, Map<String, String>>[]) new Map.Entry[0] );
-        Arrays.sort(entries, new Comparator<Map.Entry<ChecksumFile, Map<String, String>>>() {
-            @Override
-            public int compare(Map.Entry<ChecksumFile, Map<String, String>> o1, Map.Entry<ChecksumFile, Map<String, String>> o2) {
-                ChecksumFile f1 = o1.getKey();
-                ChecksumFile f2 = o2.getKey();
-                return f1.getRelativePath(f1, subPath).compareTo(f2.getRelativePath(f2, subPath));
-            }
-        });
-
-        // Output hashcodes formatted in XML.
-        try
-        {
-            PrettyPrintXMLWriter xmlWriter =
-                new PrettyPrintXMLWriter( outputStream, StringUtils.repeat( " ", XML_INDENTATION_SIZE ) );
-            xmlWriter.startElement( "files" );
-            for ( Map.Entry<ChecksumFile, Map<String, String>> entry : entries )
+            xmlWriter.startElement( "file" );
+            xmlWriter.addAttribute( "name", file.getRelativePath( file, subPath ) );
+            for ( Map.Entry<String, String> hashcode : filesHashcodes.get( file ).entrySet() )
             {
-                ChecksumFile file = entry.getKey();
-                xmlWriter.startElement( "file" );
-                xmlWriter.addAttribute( "name", file.getRelativePath(file, subPath) );
-                Map<String, String> fileHashcodes = entry.getValue();
-                for ( String algorithm : fileHashcodes.keySet() )
-                {
-                    xmlWriter.startElement( "hashcode" );
-                    xmlWriter.addAttribute( "algorithm", algorithm );
-                    xmlWriter.writeText( fileHashcodes.get( algorithm ) );
-                    xmlWriter.endElement();
-                }
+                xmlWriter.startElement( "hashcode" );
+                xmlWriter.addAttribute( "algorithm", hashcode.getKey() );
+                xmlWriter.writeText( hashcode.getValue() );
                 xmlWriter.endElement();
             }
             xmlWriter.endElement();
         }
-        catch ( IOException e )
-        {
-            throw new ExecutionTargetCloseException( "Failed writing to output summary file", e );
-        }
-
-        // Close the target file.
-        try
-        {
-            outputStream.close();
-            for (ArtifactListener artifactListener : artifactListeners) {
-                artifactListener.artifactCreated(summaryFile, "xml", null,null);
-            }
-        }
-        catch ( IOException e )
-        {
-            throw new ExecutionTargetCloseException( "Failed writing to output summary file", e );
-        }
+        xmlWriter.endElement();
+        return output.toString();
     }
 }
