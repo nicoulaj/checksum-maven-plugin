@@ -293,7 +293,8 @@ public class ArtifactsMojo
         hasValidFile = hasValidFile && !artifact.getFile().getPath().equals( project.getFile().getPath() );
 
         // Exclude files outside of build directory.
-        hasValidFile = hasValidFile && artifact.getFile().getPath().startsWith( project.getBuild().getDirectory() );
+        hasValidFile = hasValidFile && artifact.getFile().toPath().toAbsolutePath().normalize().startsWith(
+            new File( project.getBuild().getDirectory() ).toPath().toAbsolutePath().normalize() );
 
         return hasValidFile;
     }
