@@ -25,6 +25,7 @@ import io.github.nicoulaj.maven.plugins.checksum.mojo.ChecksumFile;
 import org.apache.maven.plugin.logging.Log;
 
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 
 /**
  * An implementation of {@link io.github.nicoulaj.maven.plugins.checksum.execution.Execution} that tries to finish as much as
@@ -68,8 +69,8 @@ public class NeverFailExecution
             return;
         }
 
-        // Initialize targets
-        for ( ExecutionTarget target : getTargets() )
+        // Initialize targets, working on a copy because failing ones are removed
+        for ( ExecutionTarget target : new ArrayList<>( getTargets() ) )
         {
             try
             {
@@ -91,7 +92,7 @@ public class NeverFailExecution
         }
 
         // Process files
-        for ( ChecksumFile file : files )
+        for ( ChecksumFile file : getFiles() )
         {
             for ( String algorithm : getAlgorithms() )
             {
