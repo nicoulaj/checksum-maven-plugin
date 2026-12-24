@@ -20,7 +20,7 @@ import io.github.nicoulaj.maven.plugins.checksum.Constants;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import java.security.NoSuchAlgorithmException;
-import java.security.Security;
+import java.security.Provider;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,6 +39,11 @@ public class DigesterFactory
      * The instance of {@link io.github.nicoulaj.maven.plugins.checksum.digest.DigesterFactory}.
      */
     private static DigesterFactory instance;
+
+    /**
+     * The provider of the algorithms not supported by the JVM.
+     */
+    private final Provider bouncyCastle = new BouncyCastleProvider();
 
     /**
      * The map (algorithm, digester).
@@ -97,25 +102,15 @@ public class DigesterFactory
             // Default case: try to use Java Security providers.
             else
             {
-                // Try with the current providers.
+                // Try with the providers registered in the JVM.
                 try
                 {
-                    digester = new MessageDigestFileDigester( algorithm );
+                    digester = new MessageDigestFileDigester( algorithm, null );
                 }
                 catch ( NoSuchAlgorithmException e )
                 {
-                    // If the algorithm is not supported by default providers, try with Bouncy Castle.
-                    if ( Security.getProvider( BouncyCastleProvider.PROVIDER_NAME ) == null )
-                    {
-                        Security.addProvider( new BouncyCastleProvider() );
-                        digester = new MessageDigestFileDigester( algorithm );
-                    }
-
-                    // If Bouncy Castle was already used, fail.
-                    else
-                    {
-                        throw e;
-                    }
+                    // Fall back on Bouncy Castle, without registering it: the JVM is shared with the rest of the build.
+                    digester = new MessageDigestFileDigester( algorithm, bouncyCastle );
                 }
             }
 

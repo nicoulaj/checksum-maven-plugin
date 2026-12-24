@@ -23,6 +23,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.Provider;
 
 /**
  * An implementation of {@link io.github.nicoulaj.maven.plugins.checksum.digest.FileDigester} that streams the content of files to a {@link
@@ -35,16 +36,29 @@ public class MessageDigestFileDigester
     extends AbstractFileDigester
 {
     /**
+     * The security provider to use, or null to use the ones registered in the JVM.
+     */
+    private final Provider provider;
+
+    /**
      * Build a new instance of {@link io.github.nicoulaj.maven.plugins.checksum.digest.MessageDigestFileDigester}.
      *
      * @param algorithm the algorithm used to compute checksum digests.
+     * @param provider the security provider to use, or null to use the ones registered in the JVM.
      * @throws java.security.NoSuchAlgorithmException in case the given is not supported.
      */
-    protected MessageDigestFileDigester( String algorithm )
+    protected MessageDigestFileDigester( String algorithm, Provider provider )
         throws NoSuchAlgorithmException
     {
         super( algorithm );
-        MessageDigest.getInstance( algorithm ); // just to check if algorithm is supported
+        this.provider = provider;
+        newMessageDigest(); // just to check if algorithm is supported
+    }
+
+    private MessageDigest newMessageDigest()
+        throws NoSuchAlgorithmException
+    {
+        return provider == null ? MessageDigest.getInstance( algorithm ) : MessageDigest.getInstance( algorithm, provider );
     }
 
     /** {@inheritDoc} */
@@ -55,7 +69,7 @@ public class MessageDigestFileDigester
 
         try( FileInputStream fis = new FileInputStream( file ) )
         {
-            MessageDigest messageDigest = MessageDigest.getInstance( algorithm );
+            MessageDigest messageDigest = newMessageDigest();
 
             // Stream the file contents to the MessageDigest.
             byte[] buffer = new byte[STREAMING_BUFFER_SIZE];
@@ -76,7 +90,7 @@ public class MessageDigestFileDigester
         }
         catch ( Exception e )
         {
-            throw new DigesterException( "Unable not read " + file.getPath() + ": " + e.getMessage() );
+            throw new DigesterException( "Unable to read " + file.getPath() + ": " + e.getMessage() );
         }
         return result;
     }

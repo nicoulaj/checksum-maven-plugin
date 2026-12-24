@@ -24,8 +24,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.FieldSource;
 
 import java.security.NoSuchAlgorithmException;
+import java.security.Security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -51,5 +53,13 @@ class DigesterFactoryTest
     {
         assertThrows( NoSuchAlgorithmException.class,
                       () -> DigesterFactory.getInstance().getFileDigester( "SHA-666" ) );
+    }
+
+    @Test
+    void doesNotRegisterBouncyCastleInTheJvm()
+        throws NoSuchAlgorithmException
+    {
+        DigesterFactory.getInstance().getFileDigester( "WHIRLPOOL" );
+        assertNull( Security.getProvider( "BC" ) );
     }
 }
