@@ -68,14 +68,15 @@ The environment must be configured with:
 
 To release version `X.Y.Z`:
 
-1. Set the version and `project.build.outputTimestamp` in `pom.xml` and the version in `README.md`. Commit as
-   `chore(release): X.Y.Z`.
-2. Tag the commit `X.Y.Z`, push it, and approve the deployment. The workflow builds, signs and uploads the release, then
-   updates the draft GitHub release.
+1. Run `mise run release X.Y.Z`. It requires [`gh`](https://cli.github.com) and a Git signing key, but no other secrets.
+   In a temporary clone of `master`, it sets the version in `README.md` and runs
+   [`release:prepare`](https://maven.apache.org/maven-release/maven-release-plugin/) to create the signed release commit
+   and tag, and the commit of the next `-SNAPSHOT` version. It asks for confirmation before pushing them.
+2. Approve the deployment of the `Release` workflow, started by the tag. It builds, signs and uploads the release, then
+   updates the draft GitHub release. Do not push to `master` until step 4 is done, this would change the draft.
 3. Check the deployment on <https://central.sonatype.com/publishing/deployments> and publish it.
 4. Review and publish the draft GitHub release. This also deploys the documentation to GitHub Pages.
-5. Only then, set the next `-SNAPSHOT` version, commit as `chore(release): prepare next version` and push. Pushing earlier
-   would change the draft. After releasing 2.0.0, also remove the temporary `from` input of Release Drafter in
-   `release-drafter.yml` and `release.yml`, and the line about #131 and #132 in `.github/release-drafter.yml`.
+5. After releasing 2.0.0, remove the temporary `from` input of Release Drafter in `release-drafter.yml` and `release.yml`,
+   and the line about #131 and #132 in `.github/release-drafter.yml`.
 
 To publish a snapshot, run the `Release` workflow manually on `master`.
