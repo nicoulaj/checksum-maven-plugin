@@ -22,7 +22,7 @@
 
   <groupId>io.github.nicoulaj</groupId>
   <artifactId>checksum-maven-plugin</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1-SNAPSHOT</version>
   <packaging>maven-plugin</packaging>
 
   <name>checksum-maven-plugin</name>
@@ -59,7 +59,7 @@
     <url>https://github.com/nicoulaj/checksum-maven-plugin</url>
     <connection>scm:git:https://github.com/nicoulaj/checksum-maven-plugin.git</connection>
     <developerConnection>scm:git:git@github.com:nicoulaj/checksum-maven-plugin.git</developerConnection>
-    <tag>2.0.0</tag>
+    <tag>HEAD</tag>
   </scm>
 
   <issueManagement>
@@ -116,7 +116,7 @@
     <debug>false</debug>
     <maven.compiler.release>${java.level}</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.build.outputTimestamp>2026-12-25T20:01:15Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-25T20:01:22Z</project.build.outputTimestamp>
 
     <!-- Integration tests run in parallel against the same local repository, which requires file locks -->
     <invoker.parallelThreads>4</invoker.parallelThreads>
