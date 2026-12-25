@@ -29,6 +29,10 @@
   <description>Compute project artifacts/dependencies/files checksum digests and output them to individual or summary files.</description>
   <url>https://nicoulaj.github.io/checksum-maven-plugin</url>
   <inceptionYear>2010</inceptionYear>
+  <organization>
+    <name>checksum-maven-plugin contributors</name>
+    <url>https://github.com/nicoulaj/checksum-maven-plugin</url>
+  </organization>
 
   <licenses>
     <license>
@@ -532,6 +536,9 @@
       <plugin>
         <artifactId>maven-surefire-report-plugin</artifactId>
         <version>${maven-surefire-plugin.version}</version>
+        <configuration>
+          <linkXRef>false</linkXRef> <!-- the sources of tests are not published -->
+        </configuration>
         <reportSets>
           <reportSet>
             <reports>

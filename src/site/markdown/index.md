@@ -30,7 +30,7 @@ entire debug logs, POMs or most preferably little demo projects attached to the 
 
 Of course, patches are welcome, too. Contributors can check out the project from the
 [source repository](https://github.com/nicoulaj/checksum-maven-plugin) and will find supplementary information in the
-[guide to helping with Maven](https://maven.apache.org/guides/development/guide-helping.html).
+[contributing guidelines](https://github.com/nicoulaj/checksum-maven-plugin/blob/master/CONTRIBUTING.md).
 
 
 Examples
