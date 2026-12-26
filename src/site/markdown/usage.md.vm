@@ -49,4 +49,24 @@ The plugin requires Maven ${project.properties["maven.version"]} and Java ${proj
 
 All goals can be skipped with `-Dchecksum.skip=true`.
 
+
+Setting parameters with properties
+----------------------------------
+
+Most parameters can also be set with a property named `checksum.` followed by the name of the parameter, on the command line:
+
+    mvn verify -Dchecksum.algorithms=SHA-256,SHA-512 -Dchecksum.csvSummary=true
+
+or in the `properties` of the project or of its parent:
+
+    <properties>
+      <checksum.attachChecksums>true</checksum.attachChecksums>
+    </properties>
+
+Properties apply to all executions of the plugin, except where the parameter is set in the `configuration` of the plugin or
+of the execution, which takes precedence. The [documentation of each goal](./plugin-info.html) lists the properties.
+
+Names of summary files can not be set this way, because all goals would write to the same file.
+
+
 See the examples sections for concrete examples of use.

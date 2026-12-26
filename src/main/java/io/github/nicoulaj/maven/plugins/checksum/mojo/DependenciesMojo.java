@@ -54,7 +54,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.individualFiles", defaultValue = "false" )
     protected boolean individualFiles;
 
     /**
@@ -62,7 +62,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "${project.build.directory}" )
+    @Parameter( property = "checksum.individualFilesOutputDirectory", defaultValue = "${project.build.directory}" )
     protected String individualFilesOutputDirectory;
 
     /**
@@ -70,7 +70,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.csvSummary", defaultValue = "true" )
     protected boolean csvSummary;
 
     /**
@@ -87,7 +87,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.xmlSummary", defaultValue = "false" )
     protected boolean xmlSummary;
 
     /**
@@ -104,7 +104,7 @@ public class DependenciesMojo
      *
      * @since 1.3
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.shasumSummary", defaultValue = "false" )
     protected boolean shasumSummary;
 
     /**
@@ -129,7 +129,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter
+    @Parameter( property = "checksum.scopes" )
     protected List<String> scopes;
 
     /**
@@ -145,7 +145,7 @@ public class DependenciesMojo
      *
      * @since 1.0
      */
-    @Parameter
+    @Parameter( property = "checksum.types" )
     protected List<String> types;
 
     /**
@@ -215,8 +215,7 @@ public class DependenciesMojo
         artifacts = DependencyFilters.filter( artifacts, includeGroupIds, excludeGroupIds, includeArtifactIds, excludeArtifactIds );
         for ( Artifact artifact : artifacts )
         {
-            if ( ( scopes == null || scopes.contains( artifact.getScope() ) ) && ( types == null || types.contains(
-                artifact.getType() ) ) &&  artifact.getFile() != null )
+            if ( DependencyFilters.isIncluded( artifact, scopes, types ) && artifact.getFile() != null )
             {
                 files.add( new ChecksumFile( "", artifact.getFile(), artifact.getType(), artifact.getClassifier() ) );
             }

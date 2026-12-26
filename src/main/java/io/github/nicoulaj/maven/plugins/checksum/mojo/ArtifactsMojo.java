@@ -60,7 +60,7 @@ public class ArtifactsMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.individualFiles", defaultValue = "true" )
     protected boolean individualFiles;
 
     /**
@@ -68,7 +68,7 @@ public class ArtifactsMojo
      *
      * @since 1.0
      */
-    @Parameter
+    @Parameter( property = "checksum.individualFilesOutputDirectory" )
     protected String individualFilesOutputDirectory;
 
     /**
@@ -76,7 +76,7 @@ public class ArtifactsMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.csvSummary", defaultValue = "false" )
     protected boolean csvSummary;
 
     /**
@@ -93,7 +93,7 @@ public class ArtifactsMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.xmlSummary", defaultValue = "false" )
     protected boolean xmlSummary;
 
     /**
@@ -110,7 +110,7 @@ public class ArtifactsMojo
      *
      * @since 1.3
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.shasumSummary", defaultValue = "false" )
     protected boolean shasumSummary;
 
     /**
@@ -155,27 +155,27 @@ public class ArtifactsMojo
      *
      * @since 2.0.0
      */
-    @Parameter
+    @Parameter( property = "checksum.useRepositoryFileNames" )
     protected Boolean useRepositoryFileNames;
 
     /**
      * Whether to skip checksum generation for the project's main artifact.
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.excludeMainArtifact", defaultValue = "false" )
     protected boolean excludeMainArtifact;
 
     /**
      * Comma-separated list of classifiers. For all secondary project artifacts having any of the given classifiers checksums are generated.
      * If not set all secondary project artifacts are considered.
      */
-    @Parameter
+    @Parameter( property = "checksum.includeClassifiers" )
     protected String includeClassifiers;
 
     /**
      * Comma-separated list of classifiers. For all secondary project artifacts having any of the given classifiers checksums are not generated.
      * Takes precedence over {@link #includeClassifiers}.
      */
-    @Parameter
+    @Parameter( property = "checksum.excludeClassifiers" )
     protected String excludeClassifiers;
 
     /**

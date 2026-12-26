@@ -88,7 +88,7 @@ public class FilesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.individualFiles", defaultValue = "true" )
     protected boolean individualFiles;
 
     /**
@@ -96,7 +96,7 @@ public class FilesMojo
      *
      * @since 1.0
      */
-    @Parameter
+    @Parameter( property = "checksum.individualFilesOutputDirectory" )
     protected String individualFilesOutputDirectory;
 
     /**
@@ -104,7 +104,7 @@ public class FilesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.csvSummary", defaultValue = "true" )
     protected boolean csvSummary;
 
     /**
@@ -121,7 +121,7 @@ public class FilesMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.xmlSummary", defaultValue = "false" )
     protected boolean xmlSummary;
 
     /**
@@ -138,7 +138,7 @@ public class FilesMojo
      *
      * @since 1.3
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.shasumSummary", defaultValue = "false" )
     protected boolean shasumSummary;
 
     /**
@@ -155,7 +155,7 @@ public class FilesMojo
      *
      * @since 1.7
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.failIfNoFiles", defaultValue = "true" )
     protected boolean failIfNoFiles;
 
     /**
