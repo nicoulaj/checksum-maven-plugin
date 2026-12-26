@@ -65,11 +65,8 @@ replacers:
     search: '/^(?:feat|perf|fix|build|docs|ci|refactor|test|style|chore)(?:\([^)]*\))?!?: (.*)$/'
     replace: '\u$1'
 
-# Remove the line about #131 and #132 once 2.0.0 is released, with the "from" input in the workflows.
 template: |
   $CHANGES
-
-  Also includes #131 by @michael-o and #132 by @jksolbakken.
 
   Upgrading from 1.x? See the [migration guide](https://nicoulaj.github.io/checksum-maven-plugin/migrating-to-version-2.html).
 
