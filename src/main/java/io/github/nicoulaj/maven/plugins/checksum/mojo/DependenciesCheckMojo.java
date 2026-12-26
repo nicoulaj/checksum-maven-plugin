@@ -82,7 +82,7 @@ public class DependenciesCheckMojo extends AbstractMojo
      *
      * @since 1.0
      */
-  @Parameter
+  @Parameter( property = "checksum.scopes" )
   protected List<String> scopes;
 
   /**
@@ -99,7 +99,7 @@ public class DependenciesCheckMojo extends AbstractMojo
    * &lt;/types&gt;
    * </pre>
    */
-  @Parameter
+  @Parameter( property = "checksum.types" )
   protected List<String> types;
 
   /**
@@ -293,8 +293,7 @@ public class DependenciesCheckMojo extends AbstractMojo
     artifacts = DependencyFilters.filter(artifacts, includeGroupIds, excludeGroupIds, includeArtifactIds, excludeArtifactIds);
     for ( Artifact artifact : artifacts )
     {
-      if (!allProjectModules.contains(artifact) && (scopes == null || scopes.contains(artifact.getScope()))
-          && (types == null || types.contains(artifact.getType())))
+      if (!allProjectModules.contains(artifact) && DependencyFilters.isIncluded(artifact, scopes, types))
       {
         getLog().debug(String.format("check artifact %s", artifact));
         result.add(artifact);

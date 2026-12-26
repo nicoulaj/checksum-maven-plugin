@@ -91,7 +91,7 @@ public class Constants
     };
 
     /**
-     * The algorithms used by default for a mojo execution.
+     * The algorithms used by default for a mojo execution. Keep in sync with <code>AbstractChecksumMojo.algorithms</code>.
      */
     public static final String[] DEFAULT_EXECUTION_ALGORITHMS = { "SHA-256" };
 

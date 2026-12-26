@@ -32,9 +32,9 @@ import org.apache.maven.project.MavenProjectHelper;
 import org.codehaus.plexus.util.FileUtils;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Base class for {@code checksum-maven-plugin} mojos.
@@ -102,15 +102,15 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.0
      */
-    @Parameter
-    protected List<String> algorithms = Arrays.asList( Constants.DEFAULT_EXECUTION_ALGORITHMS );
+    @Parameter( property = "checksum.algorithms", defaultValue = "SHA-256" )
+    protected List<String> algorithms;
 
     /**
      * Indicates whether the build will fail if there are errors.
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "true" )
+    @Parameter( property = "checksum.failOnError", defaultValue = "true" )
     protected boolean failOnError;
 
     /**
@@ -122,11 +122,13 @@ abstract class AbstractChecksumMojo
     protected String encoding = Constants.DEFAULT_ENCODING;
 
     /**
-     * Should the checksums be attached as build artifacts.
+     * Should the checksums be attached as build artifacts. Defaults to false.
+     *
+     * <p>The former user property <code>attachChecksums</code> is still supported.
      *
      * @since 1.3
      */
-    @Parameter( property = "attachChecksums", defaultValue = "false")
+    @Parameter( property = "checksum.attachChecksums", defaultValue = "${attachChecksums}" )
     protected boolean attachChecksums;
 
     /**
@@ -134,7 +136,7 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.0
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.quiet", defaultValue = "false" )
     protected boolean quiet;
 
     /**
@@ -142,7 +144,7 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.3
      */
-    @Parameter( defaultValue = "false" )
+    @Parameter( property = "checksum.includeRelativePath", defaultValue = "false" )
     protected boolean includeRelativePath;
 
     /**
@@ -150,7 +152,7 @@ abstract class AbstractChecksumMojo
      *
      * @since 1.3
      */
-    @Parameter( defaultValue = "" )
+    @Parameter( property = "checksum.relativeSubPath", defaultValue = "" )
     protected String relativeSubPath = "";
 
     /**
@@ -203,7 +205,8 @@ abstract class AbstractChecksumMojo
     {
         // Prepare an execution.
         Execution execution = ( failOnError ) ? new FailOnErrorExecution() : new NeverFailExecution( getLog() );
-        execution.setAlgorithms( algorithms );
+        // Maven does not trim the values of lists set with a user property.
+        execution.setAlgorithms( algorithms.stream().map( String::trim ).collect( Collectors.toList() ) );
         execution.setFiles( getFilesToProcess() );
         execution.setFailIfNoFiles(isFailIfNoFiles());
         execution.setFailIfNoAlgorithms(failIfNoAlgorithms);

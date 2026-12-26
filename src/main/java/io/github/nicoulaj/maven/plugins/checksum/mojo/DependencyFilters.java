@@ -20,6 +20,7 @@ import org.apache.maven.artifact.Artifact;
 import org.apache.maven.shared.artifact.filter.collection.ArtifactIdFilter;
 import org.apache.maven.shared.artifact.filter.collection.GroupIdFilter;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -39,5 +40,19 @@ final class DependencyFilters
     {
         Set<Artifact> filtered = new GroupIdFilter( includeGroupIds, excludeGroupIds ).filter( artifacts );
         return new ArtifactIdFilter( includeArtifactIds, excludeArtifactIds ).filter( filtered );
+    }
+
+    /**
+     * Filter by scope and type. Lists are empty rather than null when neither the parameter nor its user property is set,
+     * and Maven does not trim values set with a user property.
+     */
+    static boolean isIncluded( Artifact artifact, List<String> scopes, List<String> types )
+    {
+        return isIncluded( artifact.getScope(), scopes ) && isIncluded( artifact.getType(), types );
+    }
+
+    private static boolean isIncluded( String value, List<String> included )
+    {
+        return included == null || included.isEmpty() || included.stream().anyMatch( i -> i.trim().equals( value ) );
     }
 }
